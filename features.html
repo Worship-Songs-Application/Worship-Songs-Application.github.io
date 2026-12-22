@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://worship-songs-application.github.io/features.html">
+<meta property="og:url" content="https://worship-songs-application.github.io/features.html">
 <title>Worship Songs Application v3.0.0 — Ghid de funcții | Features guide</title>
 <meta name="description" content="Toate funcțiile Worship Songs Application v3.0.0. Every feature of Worship Songs Application v3.0.0.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f3a5f'/%3E%3Crect x='12' y='16' width='40' height='26' rx='3' fill='%23f6c76b'/%3E%3Crect x='28' y='44' width='8' height='6' fill='%23f6c76b'/%3E%3C/svg%3E">
@@ -173,6 +175,16 @@
   .features-cta p { margin: 0; color: #dbe5f3; }
   .features-cta .btn { background: #f6c76b; color: #1d2433; }
   @media (max-width: 560px) { .brand span { font-size: 15px; } .top-link { font-size: 14px; padding: 5px 10px; } }
+  figure.shot { margin: 18px 0 4px; }
+  figure.shot img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--surface-2); cursor: zoom-in; }
+  figure.shot figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); text-align: center; }
+  .shot-grid { display: grid; gap: 16px; margin-top: 18px; }
+  .shot-grid.two { grid-template-columns: 1fr 1fr; }
+  .shot-grid figure.shot { margin: 0; }
+  .hero-shot { margin-top: 28px; }
+  .btn.features-btn { background: #f6c76b; color: #1d2433; border: 2px solid #e0a93f; font-weight: 700; }
+  .btn.features-btn:hover { background: #f2bb52; }
+  @media (max-width: 760px) { .shot-grid.two { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -241,6 +253,12 @@
         <li><strong>Previzualizarea rândului următor:</strong> în panoul Redare curentă, operatorul vede rândul următor („Următorul: …”).</li>
         <li><strong>Ecran gol:</strong> butonul <strong>Golește ecranul public</strong> sau tasta <strong>B</strong> face negru ecranul bisericii, fără a opri melodia. Conducătorul vede în continuare versurile. Apasă din nou pentru a readuce versurile pe ecran.</li>
       </ul>
+    
+      <figure class="shot"><a href="images/operator-overview.png" target="_blank" rel="noopener"><img src="images/operator-overview.png" width="2880" height="1744" loading="lazy" decoding="async" alt="Ecranul Operator: lista de melodii, serviciul de cântări și redarea curentă"></a><figcaption>Operator: lista de melodii, serviciul de cântări și redarea curentă</figcaption></figure>
+      <div class="shot-grid two">
+        <figure class="shot"><a href="images/public-bilingual.png" target="_blank" rel="noopener"><img src="images/public-bilingual.png" width="1920" height="1280" loading="lazy" decoding="async" alt="Ecranul Congregație: versurile în română cu traducerea în engleză, litere albe pe fundal negru"></a><figcaption>Congregație: versurile pentru biserică, în română și engleză</figcaption></figure>
+        <figure class="shot"><a href="images/leader-playing.png" target="_blank" rel="noopener"><img src="images/leader-playing.png" width="1920" height="1280" loading="lazy" decoding="async" alt="Ecranul Conducător: cuvintele cântate în galben, strofa următoare și bara de progres"></a><figcaption>Conducător: cuvintele cântate în galben și strofa următoare</figcaption></figure>
+      </div>
     </section>
 
     <section class="card" id="ro-f2">
@@ -254,6 +272,11 @@
         <li><strong>Mărimea textului:</strong> cursoarele <strong>Română</strong> și <strong>Engleză</strong> schimbă mărimea textului pe loc. La 100%, româna are cea mai mare mărime care încape pe ecran; engleza este implicit 78% din mărimea textului românesc.</li>
         <li><strong>Numărătoarea de intrare:</strong> pe ecranul conducătorului, înainte de primul rând cântat și înainte de un rând care urmează după o pauză instrumentală, trei puncte deasupra rândului dispar câte unul pe secundă, pentru o intrare la timp.</li>
       </ul>
+    
+      <div class="shot-grid two">
+        <figure class="shot"><a href="images/public-bilingual.png" target="_blank" rel="noopener"><img src="images/public-bilingual.png" width="1920" height="1280" loading="lazy" decoding="async" alt="Slide cu cel mult 6 rânduri, cu traducerea în engleză sub fiecare rând în română"></a><figcaption>Standardul CN 434: slide-uri scurte, cu text mare și traducere rând cu rând</figcaption></figure>
+        <figure class="shot"><a href="images/leader-countdown.png" target="_blank" rel="noopener"><img src="images/leader-countdown.png" width="1920" height="1280" loading="lazy" decoding="async" alt="Ecranul Conducător cu două puncte galbene deasupra primului rând, înainte de intrare"></a><figcaption>Numărătoarea de intrare: punctele dispar câte unul pe secundă</figcaption></figure>
+      </div>
     </section>
 
     <section class="card" id="ro-f3">
@@ -264,6 +287,11 @@
         <li><strong>Mai mulți conducători:</strong> o melodie cântată de un singur conducător arată numele acestuia. O melodie cu doi sau mai mulți conducători arată numărul lor și pastile alăturate pentru fiecare conducător, împreună cu durata fiecăruia și cu mențiunea Versiune lungă, dacă există. Apasă o pastilă pentru a încărca înregistrările și sincronizarea versurilor acelui conducător.</li>
         <li><strong>Nivel volum negativ:</strong> în Setări poți ajusta volumul negativului (implicit −4 dB).</li>
       </ul>
+    
+      <div class="shot-grid two">
+        <figure class="shot"><a href="images/operator-search-leaders.png" target="_blank" rel="noopener"><img src="images/operator-search-leaders.png" width="2880" height="1744" loading="lazy" decoding="async" alt="Melodia Crede Numai 59 cu doi conducători, fiecare cu durata sa"></a><figcaption>Mai mulți conducători: pastile pentru fiecare conducător și durata înregistrării</figcaption></figure>
+        <figure class="shot"><a href="images/settings.png" target="_blank" rel="noopener"><img src="images/settings.png" width="2880" height="2144" loading="lazy" decoding="async" alt="Setările: mărimea textului pentru română și engleză, nivelul volumului negativ și alegerea ecranelor"></a><figcaption>Setări: mărimea textului, volumul negativului și alegerea monitoarelor</figcaption></figure>
+      </div>
     </section>
 
     <section class="card" id="ro-f4">
@@ -276,6 +304,8 @@
         <li><strong>Momente între cântări:</strong> între melodii poți adăuga <strong>Rugăciune</strong>, <strong>Predică</strong>, <strong>Anunțuri</strong> sau un segment <strong>Personalizat</strong>, cu titlu, subtitlu și text pe ecran. Apăsarea unui astfel de segment oprește melodia curentă și afișează un slide cu titlul pe ecranul bisericii.</li>
         <li>Un rând din serviciu reține conducătorul, înregistrarea și versiunea, iar fiecare dintre ele poate fi schimbată ulterior.</li>
       </ul>
+    
+      <figure class="shot"><a href="images/service-order.png" target="_blank" rel="noopener"><img src="images/service-order.png" width="2880" height="1744" loading="lazy" decoding="async" alt="Serviciul de cântări „Duminică dimineața” cu o melodie și momentele Predică și Anunțuri"></a><figcaption>Serviciul de cântări: melodii și momente între cântări (Predică, Anunțuri)</figcaption></figure>
     </section>
 
     <section class="card" id="ro-f5">
@@ -287,6 +317,11 @@
         <li><strong>Română / Engleză:</strong> ecranul de autentificare are butoanele <strong>RO</strong> și <strong>EN</strong>, iar interfața aplicației se poate schimba din <strong>Limba interfeței</strong>.</li>
         <li><strong>Am uitat parola:</strong> de pe ecranul de autentificare poți cere un link de resetare a parolei pe email.</li>
       </ul>
+    
+      <div class="shot-grid two">
+        <figure class="shot"><a href="images/signup.png" target="_blank" rel="noopener"><img src="images/signup.png" width="2880" height="1744" loading="lazy" decoding="async" alt="Formularul Creează cont cu toate câmpurile obligatorii"></a><figcaption>Creează cont: contul este activ imediat</figcaption></figure>
+        <figure class="shot"><a href="images/signin.png" target="_blank" rel="noopener"><img src="images/signin.png" width="2880" height="1744" loading="lazy" decoding="async" alt="Ecranul de autentificare cu butoanele RO și EN și linkul Am uitat parola"></a><figcaption>Autentificare: română sau engleză și resetarea parolei</figcaption></figure>
+      </div>
     </section>
 
     <section class="card" id="ro-f6">
@@ -298,6 +333,8 @@
         <li>Biblioteca de cântări este păstrată împreună cu setările, astfel încât o actualizare a aplicației nu înlocuiește melodiile, modificările sau serviciile tale.</li>
         <li><strong>„Raportează o eroare”:</strong> butonul din aplicație trimite un raport despre o problemă observată, de exemplu un conducător greșit. Dacă nu există internet, raportul este salvat și trimis automat când revine conexiunea.</li>
       </ul>
+    
+      <figure class="shot"><a href="images/report-issue.png" target="_blank" rel="noopener"><img src="images/report-issue.png" width="2880" height="1744" loading="lazy" decoding="async" alt="Fereastra Raportează o eroare pentru melodia Crede Numai 434"></a><figcaption>„Raportează o eroare”: trimite un raport despre o problemă observată</figcaption></figure>
     </section>
 
     <section class="card" id="ro-f7">
@@ -315,6 +352,8 @@
         </tbody>
       </table></div>
       <p style="margin-top:12px"><strong>În timpul sincronizării versurilor:</strong> <kbd>Spațiu</kbd> marchează începutul rândului, <kbd>K</kbd> pune pauză sau reia redarea fără a marca, <kbd>Backspace</kbd> anulează ultimul marcaj, iar <kbd>←</kbd> / <kbd>→</kbd> mută redarea pentru o secundă.</p>
+    
+      <figure class="shot"><a href="images/operator-playing.png" target="_blank" rel="noopener"><img src="images/operator-playing.png" width="2880" height="1744" loading="lazy" decoding="async" alt="Ecranul Operator în timpul redării, cu butoanele pentru rânduri și melodii"></a><figcaption>Operator în timpul redării: butoanele pentru rânduri și melodii, aceleași acțiuni ca scurtăturile de tastatură</figcaption></figure>
     </section>
 
     <section class="card" id="ro-f8">
@@ -327,6 +366,8 @@
         <li><strong>Videoclipurile melodiilor</strong> se descarcă în folderul video al melodiilor; o melodie al cărei fișier lipsește este marcată și are un buton <strong>Descarcă</strong>.</li>
       </ul>
       <div class="callout ok">Nu ai instalat încă aplicația? <a data-keeplang href="index.html">Urmează ghidul de instalare pas cu pas</a>.</div>
+    
+      <figure class="shot"><a href="images/settings.png" target="_blank" rel="noopener"><img src="images/settings.png" width="2880" height="2144" loading="lazy" decoding="async" alt="Setările aplicației: aspect luminos sau întunecat, cont operator, bibliotecă și videoclipuri"></a><figcaption>Setări: aspectul aplicației, contul operator, biblioteca și videoclipurile</figcaption></figure>
     </section>
   </main>
 
@@ -380,6 +421,12 @@
         <li><strong>Next-line preview:</strong> in the Now playing panel, the operator sees the next line (“Next: …”).</li>
         <li><strong>Blank screen:</strong> the <strong>Blank public screen</strong> button or the <strong>B</strong> key turns the church screen black without stopping the song. The song leader still sees the lyrics. Press it again to bring the lyrics back.</li>
       </ul>
+    
+      <figure class="shot"><a href="images/operator-overview.png" target="_blank" rel="noopener"><img src="images/operator-overview.png" width="2880" height="1744" loading="lazy" decoding="async" alt="Operator screen: song list, song service and now playing"></a><figcaption>Operator: song list, song service and now playing</figcaption></figure>
+      <div class="shot-grid two">
+        <figure class="shot"><a href="images/public-bilingual.png" target="_blank" rel="noopener"><img src="images/public-bilingual.png" width="1920" height="1280" loading="lazy" decoding="async" alt="Congregation screen: Romanian lyrics with the English translation, large white text on black"></a><figcaption>Congregation: the lyrics for the church, in Romanian and English</figcaption></figure>
+        <figure class="shot"><a href="images/leader-playing.png" target="_blank" rel="noopener"><img src="images/leader-playing.png" width="1920" height="1280" loading="lazy" decoding="async" alt="Song Leader screen: sung words in yellow, the next stanza and the progress bar"></a><figcaption>Song Leader: sung words in yellow and the next stanza</figcaption></figure>
+      </div>
     </section>
 
     <section class="card" id="en-f2">
@@ -393,6 +440,11 @@
         <li><strong>Text size:</strong> the <strong>Romanian</strong> and <strong>English</strong> sliders change the text size live. At 100%, Romanian is the largest size that fits on the screen; English defaults to 78% of the Romanian size.</li>
         <li><strong>Entrance countdown:</strong> on the song leader screen, before the first sung line and before a line that follows an instrumental pause, three dots above the line disappear one per second, so the entrance is on time.</li>
       </ul>
+    
+      <div class="shot-grid two">
+        <figure class="shot"><a href="images/public-bilingual.png" target="_blank" rel="noopener"><img src="images/public-bilingual.png" width="1920" height="1280" loading="lazy" decoding="async" alt="A slide with at most 6 lines, with the English translation under each Romanian line"></a><figcaption>CN 434 standard: short slides, large text and a line-by-line translation</figcaption></figure>
+        <figure class="shot"><a href="images/leader-countdown.png" target="_blank" rel="noopener"><img src="images/leader-countdown.png" width="1920" height="1280" loading="lazy" decoding="async" alt="Song Leader screen with two yellow dots above the first line, before the entry"></a><figcaption>Entry countdown: the dots disappear one per second</figcaption></figure>
+      </div>
     </section>
 
     <section class="card" id="en-f3">
@@ -403,6 +455,11 @@
         <li><strong>Several leaders:</strong> a song sung by one leader shows that leader’s name. A song with two or more leaders shows their count and side-by-side pills for each leader, with each duration and Long Version when it exists. Click a pill to load that leader’s recordings and lyric timing.</li>
         <li><strong>Negative volume level:</strong> in Settings you can adjust the negative track volume (default −4 dB).</li>
       </ul>
+    
+      <div class="shot-grid two">
+        <figure class="shot"><a href="images/operator-search-leaders.png" target="_blank" rel="noopener"><img src="images/operator-search-leaders.png" width="2880" height="1744" loading="lazy" decoding="async" alt="Song Crede Numai 59 with two song leaders, each with its duration"></a><figcaption>Multiple song leaders: a pill for each leader with the recording duration</figcaption></figure>
+        <figure class="shot"><a href="images/settings.png" target="_blank" rel="noopener"><img src="images/settings.png" width="2880" height="2144" loading="lazy" decoding="async" alt="Settings: Romanian and English text size, negative volume level and screen selection"></a><figcaption>Settings: text size, negative volume and monitor selection</figcaption></figure>
+      </div>
     </section>
 
     <section class="card" id="en-f4">
@@ -415,6 +472,8 @@
         <li><strong>Moments between songs:</strong> between songs you can add <strong>Prayer</strong>, <strong>Preaching</strong>, <strong>Announcements</strong> or a <strong>Custom</strong> segment, with a title, subtitle and on-screen text. Clicking such a segment stops the current song and shows a title slide on the church screen.</li>
         <li>A service row remembers the leader, the recording and the version, and each of them can be changed later.</li>
       </ul>
+    
+      <figure class="shot"><a href="images/service-order.png" target="_blank" rel="noopener"><img src="images/service-order.png" width="2880" height="1744" loading="lazy" decoding="async" alt="The “Duminică dimineața” song service with a song and the Sermon and Announcements segments"></a><figcaption>Song service: songs and segments between songs (Sermon, Announcements)</figcaption></figure>
     </section>
 
     <section class="card" id="en-f5">
@@ -426,6 +485,11 @@
         <li><strong>Romanian / English:</strong> the login screen has <strong>RO</strong> and <strong>EN</strong> buttons, and the app interface can be switched with <strong>Interface language</strong>.</li>
         <li><strong>Forgot password:</strong> from the login screen you can request a password reset link by email.</li>
       </ul>
+    
+      <div class="shot-grid two">
+        <figure class="shot"><a href="images/signup.png" target="_blank" rel="noopener"><img src="images/signup.png" width="2880" height="1744" loading="lazy" decoding="async" alt="The Create account form with all required fields"></a><figcaption>Create account: the account is active immediately</figcaption></figure>
+        <figure class="shot"><a href="images/signin.png" target="_blank" rel="noopener"><img src="images/signin.png" width="2880" height="1744" loading="lazy" decoding="async" alt="The sign-in screen with RO and EN buttons and the Forgot password link"></a><figcaption>Sign in: Romanian or English, and password reset</figcaption></figure>
+      </div>
     </section>
 
     <section class="card" id="en-f6">
@@ -437,6 +501,8 @@
         <li>The song library is stored together with your settings, so an app update does not replace your songs, your edits or your services.</li>
         <li><strong>“Raportează o eroare” (Report an issue):</strong> the button inside the app sends a report about a problem you noticed, for example a wrong song leader. If there is no internet, the report is saved and sent automatically when the connection returns.</li>
       </ul>
+    
+      <figure class="shot"><a href="images/report-issue.png" target="_blank" rel="noopener"><img src="images/report-issue.png" width="2880" height="1744" loading="lazy" decoding="async" alt="The Report an issue window for song Crede Numai 434"></a><figcaption>“Report an issue”: send a report about a problem you noticed</figcaption></figure>
     </section>
 
     <section class="card" id="en-f7">
@@ -454,6 +520,8 @@
         </tbody>
       </table></div>
       <p style="margin-top:12px"><strong>While syncing lyrics:</strong> <kbd>Space</kbd> marks the start of a line, <kbd>K</kbd> pauses or resumes without marking, <kbd>Backspace</kbd> undoes the last mark, and <kbd>←</kbd> / <kbd>→</kbd> move playback by one second.</p>
+    
+      <figure class="shot"><a href="images/operator-playing.png" target="_blank" rel="noopener"><img src="images/operator-playing.png" width="2880" height="1744" loading="lazy" decoding="async" alt="The Operator screen during playback, with the line and song buttons"></a><figcaption>Operator during playback: line and song buttons, the same actions as the keyboard shortcuts</figcaption></figure>
     </section>
 
     <section class="card" id="en-f8">
@@ -466,6 +534,8 @@
         <li><strong>Song videos</strong> are downloaded into the song video folder; a song whose file is missing is marked and has a <strong>Download</strong> button.</li>
       </ul>
       <div class="callout ok">Haven’t installed the app yet? <a data-keeplang href="index.html">Follow the step-by-step install guide</a>.</div>
+    
+      <figure class="shot"><a href="images/settings.png" target="_blank" rel="noopener"><img src="images/settings.png" width="2880" height="2144" loading="lazy" decoding="async" alt="Application settings: light or dark appearance, operator account, library and videos"></a><figcaption>Settings: appearance, operator account, library and videos</figcaption></figure>
     </section>
   </main>
 
