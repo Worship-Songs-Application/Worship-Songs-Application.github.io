@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worship Screens v3.0.0 — Ghid de instalare | Install guide</title>
+<meta name="description" content="Ghid pas cu pas pentru instalarea Worship Screens v3.0.0 pe Windows. Step-by-step guide to installing Worship Screens v3.0.0 on Windows.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f3a5f'/%3E%3Crect x='12' y='16' width='40' height='26' rx='3' fill='%23f6c76b'/%3E%3Crect x='28' y='44' width='8' height='6' fill='%23f6c76b'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #fbf8f3;
+    --surface: #ffffff;
+    --surface-2: #f3ede3;
+    --ink: #1d2433;
+    --muted: #5b6475;
+    --brand: #1f3a5f;
+    --brand-2: #2f5585;
+    --accent: #c8892b;
+    --accent-soft: #fbeed6;
+    --line: #e4dccf;
+    --ok: #1f7a4d;
+    --ok-soft: #e3f3ea;
+    --warn: #8a5a00;
+    --warn-soft: #fff4dc;
+    --shadow: 0 10px 30px rgba(31, 58, 95, .08);
+    --radius: 18px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #11161f;
+      --surface: #18202c;
+      --surface-2: #1f2937;
+      --ink: #eef1f6;
+      --muted: #a9b3c4;
+      --brand: #9cc0ee;
+      --brand-2: #b9d3f5;
+      --accent: #f0b95a;
+      --accent-soft: #3a2f1b;
+      --line: #2b3647;
+      --ok: #6fd3a0;
+      --ok-soft: #163326;
+      --warn: #f0c36a;
+      --warn-soft: #3a2f17;
+      --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+    }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  a { color: var(--brand-2); }
+  .wrap { width: min(1040px, 100% - 32px); margin-inline: auto; }
+  header.top {
+    position: sticky; top: 0; z-index: 10;
+    backdrop-filter: blur(10px);
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    border-bottom: 1px solid var(--line);
+  }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--ink); text-decoration: none; }
+  .brand svg { width: 34px; height: 34px; flex: none; }
+  .lang {
+    display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--surface);
+  }
+  .lang button {
+    border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 15px; font-weight: 600;
+    padding: 7px 14px; cursor: pointer;
+  }
+  .lang button[aria-pressed="true"] { background: var(--brand); color: #fff; }
+  @media (prefers-color-scheme: dark) { .lang button[aria-pressed="true"] { color: #0f1722; } }
+  .hero { padding: 56px 0 36px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.2fr .8fr; gap: 36px; align-items: center; }
+  .kicker {
+    display: inline-block; font-size: 14px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+    color: var(--accent); background: var(--accent-soft); padding: 4px 12px; border-radius: 999px;
+  }
+  h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.12; margin: 16px 0 14px; letter-spacing: -.01em; }
+  .lead { font-size: 19px; color: var(--muted); margin: 0 0 26px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700;
+    border-radius: 12px; padding: 14px 22px; font-size: 17px; border: 2px solid transparent;
+  }
+  .btn.primary { background: var(--brand); color: #fff; box-shadow: var(--shadow); }
+  @media (prefers-color-scheme: dark) { .btn.primary { background: #3b6aa3; } }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .btn.secondary { border-color: var(--line); color: var(--ink); background: var(--surface); }
+  .btn.secondary:hover { border-color: var(--brand); }
+  .btn svg { width: 20px; height: 20px; }
+  .meta { margin-top: 14px; font-size: 14px; color: var(--muted); }
+  .status {
+    margin-top: 16px; padding: 10px 14px; border-radius: 12px; font-size: 15px;
+    background: var(--warn-soft); color: var(--warn); border: 1px solid color-mix(in srgb, var(--warn) 30%, transparent);
+    display: none;
+  }
+  .status.show { display: block; }
+  .screens {
+    background: linear-gradient(160deg, #1f3a5f, #2f5585);
+    border-radius: 22px; padding: 22px; box-shadow: var(--shadow); color: #fff;
+  }
+  .screens .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .screen {
+    background: #0d1522; border: 2px solid #3d5a82; border-radius: 10px; aspect-ratio: 16 / 10;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    font-size: 13px; text-align: center; padding: 8px;
+  }
+  .screen.op { grid-column: 1 / -1; aspect-ratio: 16 / 6; background: #16243a; }
+  .screen b { color: #f6c76b; font-size: 14px; }
+  .screen span { color: #c9d6ea; }
+  .nav-steps { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 28px; }
+  .nav-steps a {
+    text-decoration: none; font-size: 14px; font-weight: 600; color: var(--ink);
+    background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px;
+  }
+  .nav-steps a:hover { border-color: var(--accent); }
+  main { padding-bottom: 40px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 28px; margin-bottom: 20px; box-shadow: var(--shadow); scroll-margin-top: 80px;
+  }
+  .card h2 { display: flex; align-items: center; gap: 14px; margin: 0 0 14px; font-size: 24px; line-height: 1.25; }
+  .num {
+    flex: none; width: 42px; height: 42px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center;
+    background: var(--accent-soft); color: var(--accent); font-weight: 800; font-size: 20px;
+  }
+  .card p { margin: 0 0 12px; }
+  .card ul, .card ol { margin: 0 0 12px; padding-left: 24px; }
+  .card li { margin: 6px 0; }
+  .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 8px 0 14px; padding: 0; list-style: none; }
+  .fields li { margin: 0; background: var(--surface-2); border-radius: 10px; padding: 10px 14px; font-weight: 600; }
+  .fields li::before { content: "✓"; color: var(--ok); margin-right: 8px; font-weight: 800; }
+  .callout { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: 12px 16px; border-radius: 0 12px 12px 0; margin: 12px 0; }
+  .callout.ok { border-color: var(--ok); background: var(--ok-soft); }
+  .dialog {
+    border: 1px solid var(--line); border-radius: 12px; overflow: hidden; max-width: 520px; margin: 14px 0; background: var(--surface);
+  }
+  .dialog .bar { background: #0b5cad; color: #fff; padding: 8px 14px; font-weight: 600; font-size: 14px; }
+  .dialog .body { padding: 14px 16px; }
+  .dialog .body strong { display: block; font-size: 18px; margin-bottom: 4px; }
+  .dialog .body .link { color: var(--brand-2); text-decoration: underline; font-weight: 600; }
+  .dialog .foot { display: flex; gap: 8px; padding: 0 16px 14px; }
+  .fake-btn { border: 1px solid var(--line); border-radius: 6px; padding: 4px 14px; font-size: 14px; background: var(--surface-2); font-weight: 600; }
+  .fake-btn.run { outline: 2px solid var(--accent); }
+  footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 15px; }
+  @media (max-width: 820px) {
+    .hero .wrap { grid-template-columns: 1fr; }
+    .screens { max-width: 460px; }
+    .card { padding: 22px 18px; }
+    body { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1f3a5f"/><rect x="12" y="16" width="40" height="26" rx="3" fill="#f6c76b"/><rect x="28" y="44" width="8" height="6" fill="#f6c76b"/></svg>
+      <span>Worship Screens</span>
+    </a>
+    <div class="lang" role="group" aria-label="Limbă / Language">
+      <button type="button" data-set-lang="ro" aria-pressed="true">Română</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">English</button>
+    </div>
+  </div>
+</header>
+
+<div id="top"></div>
+
+<!-- ===================== ROMÂNĂ ===================== -->
+<div data-lang="ro" lang="ro">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="kicker">Versiunea 3.0.0 · Windows</span>
+        <h1>Instalează Worship Screens în câțiva pași simpli</h1>
+        <p class="lead">Ghidul pas cu pas pentru descărcarea, instalarea și prima pornire a aplicației de proiecție a cântărilor pentru biserică.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://qpanlkirpwjncbhqmclw.supabase.co/storage/v1/object/public/public-releases/WorshipScreens-3.0.0-setup.exe" data-dl="setup">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            Descarcă Worship Screens 3.0.0
+          </a>
+          <a class="btn secondary" href="https://qpanlkirpwjncbhqmclw.supabase.co/storage/v1/object/public/public-releases/WorshipScreens-3.0.0-portable.exe" data-dl="portable">Versiunea portabilă (.exe)</a>
+        </div>
+        <p class="meta">Program de instalare pentru Windows · <span data-size="setup"></span></p>
+        <div class="status" data-status role="status">Fișierul de instalare pentru versiunea 3.0.0 este în curs de publicare. Revino pe această pagină în scurt timp.</div>
+      </div>
+      <div class="screens" aria-hidden="true">
+        <div class="grid">
+          <div class="screen op"><b>Operator</b><span>Lista de cântări și controlul proiecției</span></div>
+          <div class="screen"><b>Congregație</b><span>Versurile pentru biserică</span></div>
+          <div class="screen"><b>Conducător</b><span>Versurile pentru conducătorul de cântare</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <nav class="nav-steps" aria-label="Pași">
+      <a href="#ro-req">Cerințe</a>
+      <a href="#ro-s1">1 · Descărcare</a>
+      <a href="#ro-s2">2 · Instalare</a>
+      <a href="#ro-s3">3 · Cont nou</a>
+      <a href="#ro-s4">4 · Prima pornire</a>
+      <a href="#ro-s5">5 · Actualizări</a>
+    </nav>
+
+    <section class="card" id="ro-req">
+      <h2><span class="num">✓</span>Cerințe de sistem</h2>
+      <ul>
+        <li><strong>Windows 10 sau Windows 11</strong> (64 de biți).</li>
+        <li><strong>Conexiune la internet</strong> pentru prima autentificare și pentru sincronizarea bibliotecii de cântări. După autentificare, aplicația funcționează și fără internet până la <strong>30 de zile</strong>.</li>
+        <li><strong>Opțional:</strong> 2–3 ecrane sau proiectoare pentru proiecție (Operator, Congregație și Conducător).</li>
+      </ul>
+    </section>
+
+    <section class="card" id="ro-s1">
+      <h2><span class="num">1</span>Pasul 1 — Descărcare</h2>
+      <p>Apasă butonul de mai jos pentru a descărca programul de instalare <strong>WorshipScreens-3.0.0-setup.exe</strong>.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://qpanlkirpwjncbhqmclw.supabase.co/storage/v1/object/public/public-releases/WorshipScreens-3.0.0-setup.exe" data-dl="setup">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          Descarcă programul de instalare
+        </a>
+      </div>
+      <div data-portable-note><p style="margin-top:14px">Preferi o versiune care nu necesită instalare? Descarcă <a href="https://qpanlkirpwjncbhqmclw.supabase.co/storage/v1/object/public/public-releases/WorshipScreens-3.0.0-portable.exe" data-dl="portable">versiunea portabilă (WorshipScreens-3.0.0-portable.exe)</a> și pornește-o direct, fără instalare.</p></div>
+      <div class="callout ok">Descărcarea este publică și gratuită. Contul este necesar doar pentru folosirea aplicației.</div>
+    </section>
+
+    <section class="card" id="ro-s2">
+      <h2><span class="num">2</span>Pasul 2 — Instalare și Windows SmartScreen</h2>
+      <ol>
+        <li>Deschide folderul <strong>Descărcări</strong> și fă dublu clic pe <strong>WorshipScreens-3.0.0-setup.exe</strong>.</li>
+        <li>Dacă Windows afișează fereastra albastră <strong>„Windows protected your PC”</strong> („Windows ți-a protejat PC-ul”), nu te îngrijora: aplicația este nouă și încă nu are reputație acumulată în SmartScreen.</li>
+        <li>Apasă <strong>More info</strong> (<strong>Mai multe informații</strong>).</li>
+        <li>Apasă <strong>Run anyway</strong> (<strong>Execută oricum</strong>).</li>
+        <li>Urmează pașii asistentului de instalare și apasă <strong>Finish</strong> la final.</li>
+        <li>Pornește <strong>Worship Screens</strong> din meniul Start sau de pe pictograma de pe desktop.</li>
+      </ol>
+      <div class="dialog" aria-hidden="true">
+        <div class="bar">Windows protected your PC</div>
+        <div class="body">
+          <strong>Windows protected your PC</strong>
+          Microsoft Defender SmartScreen prevented an unrecognized app from starting.
+          <div style="margin-top:8px">1. <span class="link">More info</span></div>
+        </div>
+        <div class="foot"><span class="fake-btn run">2. Run anyway</span><span class="fake-btn">Don't run</span></div>
+      </div>
+      <p>Pentru versiunea portabilă, pașii SmartScreen sunt identici; după aceea aplicația pornește direct.</p>
+    </section>
+
+    <section class="card" id="ro-s3">
+      <h2><span class="num">3</span>Pasul 3 — Crearea contului</h2>
+      <p>Folosirea aplicației necesită un cont gratuit. La prima pornire, alege fila <strong>Creează cont</strong>. După creare, <strong>contul este activ imediat</strong>, fără așteptarea unei aprobări manuale.</p>
+      <p>Completează toate câmpurile obligatorii:</p>
+      <ul class="fields">
+        <li>Email</li>
+        <li>Parolă</li>
+        <li>Confirmă parola</li>
+        <li>Nume complet</li>
+        <li>Țara</li>
+        <li>Numele bisericii</li>
+        <li>De unde ai auzit de noi?</li>
+        <li>Descriere</li>
+      </ul>
+      <ul>
+        <li>Parola trebuie să aibă cel puțin 6 caractere, iar cele două parole introduse trebuie să fie identice.</li>
+        <li>Ecranul de autentificare poate fi afișat în <strong>română (RO)</strong> sau în <strong>engleză (EN)</strong>.</li>
+        <li>După autentificare, sesiunea rămâne salvată în siguranță pe Windows, astfel încât nu trebuie să te autentifici din nou la fiecare pornire.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="ro-s4">
+      <h2><span class="num">4</span>Pasul 4 — Prima pornire și configurarea ecranelor</h2>
+      <ol>
+        <li>După autentificare, <strong>Worship Screens sincronizează automat biblioteca de cântări</strong>. La prima sincronizare, așteaptă finalizarea descărcării.</li>
+        <li>Conectează monitoarele sau proiectoarele. În Windows, apasă <strong>Windows + P</strong> și alege <strong>Extend</strong> (<strong>Extindere</strong>), pentru ca fiecare ecran să afișeze alt conținut.</li>
+        <li>În aplicație, deschide setările <strong>Ecrane</strong> și alege pe ce monitor se deschide fiecare fereastră:
+          <ul>
+            <li><strong>Operator</strong> — ecranul de control, unde alegi cântările și schimbi versurile.</li>
+            <li><strong>Congregație</strong> — proiectorul sau ecranul văzut de biserică.</li>
+            <li><strong>Conducător</strong> — monitorul văzut de conducătorul de cântare.</li>
+          </ul>
+        </li>
+        <li>Ferestrele se deschid separat, pentru a putea fi mutate pe alt monitor. Pentru ecran complet, folosește maximizarea, tasta <strong>F11</strong> sau opțiunea de ecran complet.</li>
+      </ol>
+      <div class="callout">Dacă ai un singur ecran, poți folosi aplicația normal: ferestrele pentru Congregație și Conducător pot fi deschise ulterior, când conectezi proiectoarele.</div>
+    </section>
+
+    <section class="card" id="ro-s5">
+      <h2><span class="num">5</span>Pasul 5 — Actualizări și suport</h2>
+      <ul>
+        <li>Aplicația verifică automat actualizările bibliotecii de cântări și ale aplicației. Le poți verifica și manual din meniu, prin <strong>Verifică actualizări bibliotecă</strong> și <strong>Verifică actualizări aplicație</strong>.</li>
+        <li>Dacă întâmpini o problemă, apasă butonul <strong>„Raportează o eroare”</strong> din aplicație și descrie pe scurt ce s-a întâmplat.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer><div class="wrap">Worship Screens v3.0.0 · Ghid de instalare pentru Windows</div></footer>
+</div>
+
+<!-- ===================== ENGLISH ===================== -->
+<div data-lang="en" lang="en" hidden>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="kicker">Version 3.0.0 · Windows</span>
+        <h1>Install Worship Screens in a few simple steps</h1>
+        <p class="lead">A step-by-step guide to downloading, installing and starting the church song projection app for the first time.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://qpanlkirpwjncbhqmclw.supabase.co/storage/v1/object/public/public-releases/WorshipScreens-3.0.0-setup.exe" data-dl="setup">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            Download Worship Screens 3.0.0
+          </a>
+          <a class="btn secondary" href="https://qpanlkirpwjncbhqmclw.supabase.co/storage/v1/object/public/public-releases/WorshipScreens-3.0.0-portable.exe" data-dl="portable">Portable version (.exe)</a>
+        </div>
+        <p class="meta">Windows installer · <span data-size="setup"></span></p>
+        <div class="status" data-status role="status">The version 3.0.0 installer is being published. Please check back on this page shortly.</div>
+      </div>
+      <div class="screens" aria-hidden="true">
+        <div class="grid">
+          <div class="screen op"><b>Operator</b><span>Song list and projection control</span></div>
+          <div class="screen"><b>Congregation</b><span>Lyrics for the church</span></div>
+          <div class="screen"><b>Song Leader</b><span>Lyrics for the song leader</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <nav class="nav-steps" aria-label="Steps">
+      <a href="#en-req">Requirements</a>
+      <a href="#en-s1">1 · Download</a>
+      <a href="#en-s2">2 · Install</a>
+      <a href="#en-s3">3 · Create account</a>
+      <a href="#en-s4">4 · First launch</a>
+      <a href="#en-s5">5 · Updates</a>
+    </nav>
+
+    <section class="card" id="en-req">
+      <h2><span class="num">✓</span>System requirements</h2>
+      <ul>
+        <li><strong>Windows 10 or Windows 11</strong> (64-bit).</li>
+        <li><strong>Internet connection</strong> for the first sign-in and for syncing the song library. After signing in, the app also works offline for up to <strong>30 days</strong>.</li>
+        <li><strong>Optional:</strong> 2–3 displays or projectors for projection (Operator, Congregation and Song Leader).</li>
+      </ul>
+    </section>
+
+    <section class="card" id="en-s1">
+      <h2><span class="num">1</span>Step 1 — Download</h2>
+      <p>Click the button below to download the installer <strong>WorshipScreens-3.0.0-setup.exe</strong>.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://qpanlkirpwjncbhqmclw.supabase.co/storage/v1/object/public/public-releases/WorshipScreens-3.0.0-setup.exe" data-dl="setup">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          Download the installer
+        </a>
+      </div>
+      <div data-portable-note><p style="margin-top:14px">Prefer a version that needs no installation? Download the <a href="https://qpanlkirpwjncbhqmclw.supabase.co/storage/v1/object/public/public-releases/WorshipScreens-3.0.0-portable.exe" data-dl="portable">portable version (WorshipScreens-3.0.0-portable.exe)</a> and run it directly.</p></div>
+      <div class="callout ok">Downloading is public and free. An account is only needed to use the app.</div>
+    </section>
+
+    <section class="card" id="en-s2">
+      <h2><span class="num">2</span>Step 2 — Install &amp; Windows SmartScreen</h2>
+      <ol>
+        <li>Open your <strong>Downloads</strong> folder and double-click <strong>WorshipScreens-3.0.0-setup.exe</strong>.</li>
+        <li>If Windows shows the blue <strong>“Windows protected your PC”</strong> window, don’t worry: the app is new and has not yet built up a SmartScreen reputation.</li>
+        <li>Click <strong>More info</strong>.</li>
+        <li>Click <strong>Run anyway</strong>.</li>
+        <li>Follow the steps of the installation wizard and click <strong>Finish</strong> at the end.</li>
+        <li>Start <strong>Worship Screens</strong> from the Start menu or from the desktop icon.</li>
+      </ol>
+      <div class="dialog" aria-hidden="true">
+        <div class="bar">Windows protected your PC</div>
+        <div class="body">
+          <strong>Windows protected your PC</strong>
+          Microsoft Defender SmartScreen prevented an unrecognized app from starting.
+          <div style="margin-top:8px">1. <span class="link">More info</span></div>
+        </div>
+        <div class="foot"><span class="fake-btn run">2. Run anyway</span><span class="fake-btn">Don't run</span></div>
+      </div>
+      <p>For the portable version the SmartScreen steps are the same; afterwards the app starts directly.</p>
+    </section>
+
+    <section class="card" id="en-s3">
+      <h2><span class="num">3</span>Step 3 — Create your account (Sign Up)</h2>
+      <p>Using the app requires a free account. On first launch, choose the <strong>Create account</strong> tab. After sign-up, <strong>your account is active immediately</strong>, with no waiting for manual approval.</p>
+      <p>Fill in all required fields:</p>
+      <ul class="fields">
+        <li>Email</li>
+        <li>Password</li>
+        <li>Confirm Password</li>
+        <li>Full name</li>
+        <li>Country</li>
+        <li>Church name</li>
+        <li>Where did you hear about us?</li>
+        <li>Description</li>
+      </ul>
+      <ul>
+        <li>The password must be at least 6 characters long, and both password entries must match.</li>
+        <li>The login screen can be switched between <strong>Romanian (RO)</strong> and <strong>English (EN)</strong>.</li>
+        <li>After signing in, your session stays securely saved on Windows, so you don’t need to sign in again every time you start the app.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="en-s4">
+      <h2><span class="num">4</span>Step 4 — First launch &amp; 3-screen projection setup</h2>
+      <ol>
+        <li>After signing in, <strong>Worship Screens syncs the song library automatically</strong>. On the first sync, wait for the download to finish.</li>
+        <li>Connect your monitors or projectors. In Windows, press <strong>Windows + P</strong> and choose <strong>Extend</strong>, so each display can show different content.</li>
+        <li>In the app, open the <strong>Screens</strong> settings and choose which display each window opens on:
+          <ul>
+            <li><strong>Operator</strong> — the control screen, where you choose songs and change slides.</li>
+            <li><strong>Congregation</strong> (Public) — the projector or screen seen by the church.</li>
+            <li><strong>Song Leader</strong> — the monitor seen by the song leader.</li>
+          </ul>
+        </li>
+        <li>The windows open separately so they can be moved to another monitor. For full screen, use maximize, the <strong>F11</strong> key or the full-screen option.</li>
+      </ol>
+      <div class="callout">If you only have one screen, you can still use the app normally: the Congregation and Song Leader windows can be opened later, when you connect the projectors.</div>
+    </section>
+
+    <section class="card" id="en-s5">
+      <h2><span class="num">5</span>Step 5 — Updates &amp; support</h2>
+      <ul>
+        <li>The app automatically checks for song library and app updates. You can also check manually from the menu with <strong>Check library updates</strong> and <strong>Check app updates</strong>.</li>
+        <li>If you run into a problem, click the <strong>“Raportează o eroare”</strong> (Report a bug) button inside the app and briefly describe what happened.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer><div class="wrap">Worship Screens v3.0.0 · Windows install guide</div></footer>
+</div>
+
+<script>
+(function () {
+  var KEY = 'ws-download-lang';
+  function pick() {
+    var q = new URLSearchParams(location.search).get('lang');
+    if (q === 'en' || q === 'ro') return q;
+    try { var s = localStorage.getItem(KEY); if (s === 'en' || s === 'ro') return s; } catch (e) {}
+    return 'ro';
+  }
+  function apply(lang, save) {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-lang]').forEach(function (el) { el.hidden = el.getAttribute('data-lang') !== lang; });
+    document.querySelectorAll('[data-set-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === lang)); });
+    document.title = lang === 'en'
+      ? 'Worship Screens v3.0.0 — Install guide'
+      : 'Worship Screens v3.0.0 — Ghid de instalare';
+    if (save) { try { localStorage.setItem(KEY, lang); } catch (e) {} }
+  }
+  document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var lang = b.getAttribute('data-set-lang');
+      apply(lang, true);
+      var u = new URL(location.href);
+      if (u.searchParams.has('lang')) { u.searchParams.set('lang', lang); history.replaceState(null, '', u); }
+    });
+  });
+  apply(pick(), new URLSearchParams(location.search).has('lang'));
+
+  // Check whether the installer files are published yet; show a friendly notice if not.
+  var files = {
+    setup: 'https://qpanlkirpwjncbhqmclw.supabase.co/storage/v1/object/public/public-releases/WorshipScreens-3.0.0-setup.exe',
+    portable: 'https://qpanlkirpwjncbhqmclw.supabase.co/storage/v1/object/public/public-releases/WorshipScreens-3.0.0-portable.exe'
+  };
+  Object.keys(files).forEach(function (k) {
+    fetch(files[k], { method: 'HEAD', cache: 'no-store' }).then(function (r) {
+      if (k === 'setup') {
+        document.querySelectorAll('[data-status]').forEach(function (el) { el.classList.toggle('show', !r.ok); });
+        var len = Number(r.headers.get('content-length') || 0);
+        if (r.ok && len > 0) {
+          document.querySelectorAll('[data-size="setup"]').forEach(function (el) { el.textContent = (len / 1048576).toFixed(0) + ' MB'; });
+        }
+      }
+      if (k === 'portable' && !r.ok) {
+        document.querySelectorAll('[data-dl="portable"], [data-portable-note]').forEach(function (el) { el.hidden = true; });
+      }
+    }).catch(function () {});
+  });
+})();
+</script>
+</body>
+</html>

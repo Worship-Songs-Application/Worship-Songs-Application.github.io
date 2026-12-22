@@ -1,0 +1,107 @@
+# Worship Screens v3.0.0 — Ghid de instalare · Install guide
+
+**🌐 Pagina de instalare / Install landing page: https://daniel-b-o-t.github.io/worship-screens-download/**
+
+**⬇ Descărcare / Download (Windows): [WorshipScreens-3.0.0-setup.exe](https://qpanlkirpwjncbhqmclw.supabase.co/storage/v1/object/public/public-releases/WorshipScreens-3.0.0-setup.exe)**
+
+---
+
+## Română
+
+Ghid pas cu pas pentru instalarea aplicației **Worship Screens v3.0.0** pe Windows. Versiunea în engleză se află mai jos; pe pagina web poți schimba limba din butonul **Română | English**.
+
+### Cerințe de sistem
+- **Windows 10 sau Windows 11** (64 de biți).
+- **Conexiune la internet** pentru prima autentificare și pentru sincronizarea bibliotecii de cântări. După autentificare, aplicația funcționează și fără internet până la **30 de zile**.
+- **Opțional:** 2–3 ecrane sau proiectoare pentru proiecție (Operator, Congregație și Conducător).
+
+### Pasul 1 — Descărcare
+Descarcă programul de instalare [WorshipScreens-3.0.0-setup.exe](https://qpanlkirpwjncbhqmclw.supabase.co/storage/v1/object/public/public-releases/WorshipScreens-3.0.0-setup.exe). Dacă preferi o versiune care nu necesită instalare, folosește [versiunea portabilă (WorshipScreens-3.0.0-portable.exe)](https://qpanlkirpwjncbhqmclw.supabase.co/storage/v1/object/public/public-releases/WorshipScreens-3.0.0-portable.exe).
+Descărcarea este publică și gratuită. Contul este necesar doar pentru folosirea aplicației.
+
+### Pasul 2 — Instalare și Windows SmartScreen
+1. Deschide folderul **Descărcări** și fă dublu clic pe **WorshipScreens-3.0.0-setup.exe**.
+2. Dacă Windows afișează fereastra albastră **„Windows protected your PC”** („Windows ți-a protejat PC-ul”), nu te îngrijora: aplicația este nouă și încă nu are reputație acumulată în SmartScreen.
+3. Apasă **More info** (**Mai multe informații**).
+4. Apasă **Run anyway** (**Execută oricum**).
+5. Urmează pașii asistentului de instalare și apasă **Finish** la final.
+6. Pornește **Worship Screens** din meniul Start sau de pe pictograma de pe desktop.
+
+### Pasul 3 — Crearea contului
+Folosirea aplicației necesită un cont gratuit. La prima pornire, alege fila **Creează cont**. După creare, **contul este activ imediat**, fără așteptarea unei aprobări manuale.
+
+Completează toate câmpurile obligatorii:
+- Email
+- Parolă
+- Confirmă parola
+- Nume complet
+- Țara
+- Numele bisericii
+- De unde ai auzit de noi?
+- Descriere
+
+Parola trebuie să aibă cel puțin 6 caractere. Ecranul de autentificare poate fi afișat în **română (RO)** sau în **engleză (EN)**. După autentificare, sesiunea rămâne salvată în siguranță pe Windows.
+
+### Pasul 4 — Prima pornire și configurarea ecranelor
+1. După autentificare, **Worship Screens sincronizează automat biblioteca de cântări**.
+2. Conectează monitoarele sau proiectoarele. În Windows, apasă **Windows + P** și alege **Extend** (**Extindere**).
+3. În aplicație, deschide setările **Ecrane** și alege pe ce monitor se deschide fiecare fereastră:
+   - **Operator** — ecranul de control, unde alegi cântările și schimbi versurile.
+   - **Congregație** — proiectorul sau ecranul văzut de biserică.
+   - **Conducător** — monitorul văzut de conducătorul de cântare.
+4. Ferestrele se deschid separat, pentru a putea fi mutate pe alt monitor. Pentru ecran complet, folosește maximizarea, tasta **F11** sau opțiunea de ecran complet.
+
+### Pasul 5 — Actualizări și suport
+- Aplicația verifică automat actualizările bibliotecii de cântări și ale aplicației. Le poți verifica și manual din meniu, prin **Verifică actualizări bibliotecă** și **Verifică actualizări aplicație**.
+- Dacă întâmpini o problemă, apasă butonul **„Raportează o eroare”** din aplicație și descrie pe scurt ce s-a întâmplat.
+
+---
+
+## English
+
+Step-by-step guide to installing **Worship Screens v3.0.0** on Windows. On the web page you can switch the language with the **Română | English** button ([open in English](https://daniel-b-o-t.github.io/worship-screens-download/?lang=en)).
+
+### System requirements
+- **Windows 10 or Windows 11** (64-bit).
+- **Internet connection** for the first sign-in and for syncing the song library. After signing in, the app also works offline for up to **30 days**.
+- **Optional:** 2–3 displays or projectors for projection (Operator, Congregation and Song Leader).
+
+### Step 1 — Download
+Download the installer [WorshipScreens-3.0.0-setup.exe](https://qpanlkirpwjncbhqmclw.supabase.co/storage/v1/object/public/public-releases/WorshipScreens-3.0.0-setup.exe). If you prefer a version that needs no installation, use the [portable version (WorshipScreens-3.0.0-portable.exe)](https://qpanlkirpwjncbhqmclw.supabase.co/storage/v1/object/public/public-releases/WorshipScreens-3.0.0-portable.exe).
+Downloading is public and free. An account is only needed to use the app.
+
+### Step 2 — Install & Windows SmartScreen
+1. Open your **Downloads** folder and double-click **WorshipScreens-3.0.0-setup.exe**.
+2. If Windows shows the blue **“Windows protected your PC”** window, don’t worry: the app is new and has not yet built up a SmartScreen reputation.
+3. Click **More info**.
+4. Click **Run anyway**.
+5. Follow the steps of the installation wizard and click **Finish** at the end.
+6. Start **Worship Screens** from the Start menu or from the desktop icon.
+
+### Step 3 — Create your account (Sign Up)
+Using the app requires a free account. On first launch, choose the **Create account** tab. After sign-up, **your account is active immediately**, with no waiting for manual approval.
+
+Fill in all required fields:
+- Email
+- Password
+- Confirm Password
+- Full name
+- Country
+- Church name
+- Where did you hear about us?
+- Description
+
+The password must be at least 6 characters long. The login screen can be switched between **Romanian (RO)** and **English (EN)**. After signing in, your session stays securely saved on Windows.
+
+### Step 4 — First launch & 3-screen projection setup
+1. After signing in, **Worship Screens syncs the song library automatically**.
+2. Connect your monitors or projectors. In Windows, press **Windows + P** and choose **Extend**.
+3. In the app, open the **Screens** settings and choose which display each window opens on:
+   - **Operator** — the control screen, where you choose songs and change slides.
+   - **Congregation** (Public) — the projector or screen seen by the church.
+   - **Song Leader** — the monitor seen by the song leader.
+4. The windows open separately so they can be moved to another monitor. For full screen, use maximize, the **F11** key or the full-screen option.
+
+### Step 5 — Updates & support
+- The app automatically checks for song library and app updates. You can also check manually from the menu with **Check library updates** and **Check app updates**.
+- If you run into a problem, click the **“Raportează o eroare”** (Report a bug) button inside the app and briefly describe what happened.
