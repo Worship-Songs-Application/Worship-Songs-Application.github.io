@@ -1,4 +1,4 @@
-# Worship Screens v3.0.0 — Ghid de instalare · Install guide
+# Worship Songs Application v3.0.0 — Ghid de instalare · Install guide
 
 **🌐 Pagina de instalare / Install landing page: https://daniel-b-o-t.github.io/worship-screens-download/**
 
@@ -8,7 +8,7 @@
 
 ## Română
 
-Ghid pas cu pas pentru instalarea aplicației **Worship Screens v3.0.0** pe Windows. Versiunea în engleză se află mai jos; pe pagina web poți schimba limba din butonul **Română | English**.
+Ghid pas cu pas pentru instalarea aplicației **Worship Songs Application v3.0.0** pe Windows. Versiunea în engleză se află mai jos; pe pagina web poți schimba limba din butonul **Română | English**.
 
 ### Cerințe de sistem
 - **Windows 10 sau Windows 11** (64 de biți).
@@ -25,7 +25,7 @@ Descărcarea este publică și gratuită. Contul este necesar doar pentru folosi
 3. Apasă **More info** (**Mai multe informații**).
 4. Apasă **Run anyway** (**Execută oricum**).
 5. Urmează pașii asistentului de instalare și apasă **Finish** la final.
-6. Pornește **Worship Screens** din meniul Start sau de pe pictograma de pe desktop.
+6. Pornește **Worship Songs Application** din meniul Start sau de pe pictograma de pe desktop.
 
 ### Pasul 3 — Crearea contului
 Folosirea aplicației necesită un cont gratuit. La prima pornire, alege fila **Creează cont**. După creare, **contul este activ imediat**, fără așteptarea unei aprobări manuale.
@@ -43,7 +43,7 @@ Completează toate câmpurile obligatorii:
 Parola trebuie să aibă cel puțin 6 caractere. Ecranul de autentificare poate fi afișat în **română (RO)** sau în **engleză (EN)**. După autentificare, sesiunea rămâne salvată în siguranță pe Windows.
 
 ### Pasul 4 — Prima pornire și configurarea ecranelor
-1. După autentificare, **Worship Screens sincronizează automat biblioteca de cântări**.
+1. După autentificare, **Worship Songs Application sincronizează automat biblioteca de cântări**.
 2. Conectează monitoarele sau proiectoarele. În Windows, apasă **Windows + P** și alege **Extend** (**Extindere**).
 3. În aplicație, deschide setările **Ecrane** și alege pe ce monitor se deschide fiecare fereastră:
    - **Operator** — ecranul de control, unde alegi cântările și schimbi versurile.
@@ -59,7 +59,7 @@ Parola trebuie să aibă cel puțin 6 caractere. Ecranul de autentificare poate 
 
 ## English
 
-Step-by-step guide to installing **Worship Screens v3.0.0** on Windows. On the web page you can switch the language with the **Română | English** button ([open in English](https://daniel-b-o-t.github.io/worship-screens-download/?lang=en)).
+Step-by-step guide to installing **Worship Songs Application v3.0.0** on Windows. On the web page you can switch the language with the **Română | English** button ([open in English](https://daniel-b-o-t.github.io/worship-screens-download/?lang=en)).
 
 ### System requirements
 - **Windows 10 or Windows 11** (64-bit).
@@ -76,7 +76,7 @@ Downloading is public and free. An account is only needed to use the app.
 3. Click **More info**.
 4. Click **Run anyway**.
 5. Follow the steps of the installation wizard and click **Finish** at the end.
-6. Start **Worship Screens** from the Start menu or from the desktop icon.
+6. Start **Worship Songs Application** from the Start menu or from the desktop icon.
 
 ### Step 3 — Create your account (Sign Up)
 Using the app requires a free account. On first launch, choose the **Create account** tab. After sign-up, **your account is active immediately**, with no waiting for manual approval.
@@ -94,7 +94,7 @@ Fill in all required fields:
 The password must be at least 6 characters long. The login screen can be switched between **Romanian (RO)** and **English (EN)**. After signing in, your session stays securely saved on Windows.
 
 ### Step 4 — First launch & 3-screen projection setup
-1. After signing in, **Worship Screens syncs the song library automatically**.
+1. After signing in, **Worship Songs Application syncs the song library automatically**.
 2. Connect your monitors or projectors. In Windows, press **Windows + P** and choose **Extend**.
 3. In the app, open the **Screens** settings and choose which display each window opens on:
    - **Operator** — the control screen, where you choose songs and change slides.
