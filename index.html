@@ -155,6 +155,15 @@
     .card { padding: 22px 18px; }
     body { font-size: 16px; }
   }
+  .top .wrap { flex-wrap: wrap; }
+  .top-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .top-link { font-weight: 600; font-size: 15px; text-decoration: none; color: var(--ink); padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
+  .top-link:hover { border-color: var(--accent); }
+  .features-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; background: linear-gradient(160deg, #1f3a5f, #2f5585); color: #fff; border-radius: var(--radius); padding: 24px 28px; margin-bottom: 20px; box-shadow: var(--shadow); }
+  .features-cta h2 { margin: 0 0 6px; font-size: 22px; }
+  .features-cta p { margin: 0; color: #dbe5f3; }
+  .features-cta .btn { background: #f6c76b; color: #1d2433; }
+  @media (max-width: 560px) { .brand span { font-size: 15px; } .top-link { font-size: 14px; padding: 5px 10px; } }
 </style>
 </head>
 <body>
@@ -164,9 +173,12 @@
       <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1f3a5f"/><rect x="12" y="16" width="40" height="26" rx="3" fill="#f6c76b"/><rect x="28" y="44" width="8" height="6" fill="#f6c76b"/></svg>
       <span>Worship Songs Application</span>
     </a>
-    <div class="lang" role="group" aria-label="Limbă / Language">
-      <button type="button" data-set-lang="ro" aria-pressed="true">Română</button>
-      <button type="button" data-set-lang="en" aria-pressed="false">English</button>
+    <div class="top-right">
+      <a class="top-link" data-keeplang href="features.html"><span data-lang="ro" lang="ro">Ghid de funcții</span><span data-lang="en" lang="en" hidden>Features guide</span></a>
+      <div class="lang" role="group" aria-label="Limbă / Language">
+        <button type="button" data-set-lang="ro" aria-pressed="true">Română</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">English</button>
+      </div>
     </div>
   </div>
 </header>
@@ -180,7 +192,7 @@
       <div>
         <span class="kicker">Versiunea 3.0.0 · Windows</span>
         <h1>Instalează Worship Songs Application în câțiva pași simpli</h1>
-        <p class="lead">Ghidul pas cu pas pentru descărcarea, instalarea și prima pornire a aplicației de proiecție a cântărilor pentru biserică.</p>
+        <p class="lead">Ghidul pas cu pas pentru descărcarea, instalarea și prima pornire a programului de proiecție a cântărilor pentru biserică.</p>
         <div class="actions">
           <a class="btn primary" href="https://qpanlkirpwjncbhqmclw.supabase.co/storage/v1/object/public/public-releases/WorshipScreens-3.0.0-setup.exe" data-dl="setup">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
@@ -190,6 +202,7 @@
         </div>
         <p class="meta">Program de instalare pentru Windows · <span data-size="setup"></span></p>
         <div class="status" data-status role="status">Fișierul de instalare pentru versiunea 3.0.0 este în curs de publicare. Revino pe această pagină în scurt timp.</div>
+        <p class="meta"><a data-keeplang href="features.html">Află mai multe despre toate funcțiile aplicației →</a></p>
       </div>
       <div class="screens" aria-hidden="true">
         <div class="grid">
@@ -300,6 +313,13 @@
         <li>Dacă întâmpini o problemă, apasă butonul <strong>„Raportează o eroare”</strong> din aplicație și descrie pe scurt ce s-a întâmplat.</li>
       </ul>
     </section>
+    <section class="features-cta" id="ro-features">
+      <div>
+        <h2>Vrei să afli mai multe despre toate funcțiile?</h2>
+        <p>Citește ghidul de funcții: cele trei ecrane, versurile sincronizate, pistele audio, serviciul de cântări, contul, actualizările și scurtăturile de tastatură.</p>
+      </div>
+      <a class="btn" data-keeplang href="features.html">Deschide ghidul de funcții →</a>
+    </section>
   </main>
 
   <footer><div class="wrap">Worship Songs Application v3.0.0 · Ghid de instalare pentru Windows</div></footer>
@@ -322,6 +342,7 @@
         </div>
         <p class="meta">Windows installer · <span data-size="setup"></span></p>
         <div class="status" data-status role="status">The version 3.0.0 installer is being published. Please check back on this page shortly.</div>
+        <p class="meta"><a data-keeplang href="features.html">Learn more about every feature of the application →</a></p>
       </div>
       <div class="screens" aria-hidden="true">
         <div class="grid">
@@ -432,6 +453,13 @@
         <li>If you run into a problem, click the <strong>“Raportează o eroare”</strong> (Report a bug) button inside the app and briefly describe what happened.</li>
       </ul>
     </section>
+    <section class="features-cta" id="en-features">
+      <div>
+        <h2>Want to learn more about every feature?</h2>
+        <p>Read the features guide: the three screens, synced lyrics, audio tracks, the song service, accounts, updates and keyboard shortcuts.</p>
+      </div>
+      <a class="btn" data-keeplang href="features.html">Open the features guide →</a>
+    </section>
   </main>
 
   <footer><div class="wrap">Worship Songs Application v3.0.0 · Windows install guide</div></footer>
@@ -453,6 +481,11 @@
     document.title = lang === 'en'
       ? 'Worship Songs Application v3.0.0 — Install guide'
       : 'Worship Songs Application v3.0.0 — Ghid de instalare';
+    document.querySelectorAll('a[data-keeplang]').forEach(function (a) {
+      var u = new URL(a.getAttribute('href'), location.href);
+      u.searchParams.set('lang', lang);
+      a.setAttribute('href', u.pathname.split('/').pop() + u.search + u.hash);
+    });
     if (save) { try { localStorage.setItem(KEY, lang); } catch (e) {} }
   }
   document.querySelectorAll('[data-set-lang]').forEach(function (b) {
@@ -465,25 +498,6 @@
   });
   apply(pick(), new URLSearchParams(location.search).has('lang'));
 
-  // Check whether the installer files are published yet; show a friendly notice if not.
-  var files = {
-    setup: 'https://qpanlkirpwjncbhqmclw.supabase.co/storage/v1/object/public/public-releases/WorshipScreens-3.0.0-setup.exe',
-    portable: 'https://qpanlkirpwjncbhqmclw.supabase.co/storage/v1/object/public/public-releases/WorshipScreens-3.0.0-portable.exe'
-  };
-  Object.keys(files).forEach(function (k) {
-    fetch(files[k], { method: 'HEAD', cache: 'no-store' }).then(function (r) {
-      if (k === 'setup') {
-        document.querySelectorAll('[data-status]').forEach(function (el) { el.classList.toggle('show', !r.ok); });
-        var len = Number(r.headers.get('content-length') || 0);
-        if (r.ok && len > 0) {
-          document.querySelectorAll('[data-size="setup"]').forEach(function (el) { el.textContent = (len / 1048576).toFixed(0) + ' MB'; });
-        }
-      }
-      if (k === 'portable' && !r.ok) {
-        document.querySelectorAll('[data-dl="portable"], [data-portable-note]').forEach(function (el) { el.hidden = true; });
-      }
-    }).catch(function () {});
-  });
 })();
 </script>
 </body>

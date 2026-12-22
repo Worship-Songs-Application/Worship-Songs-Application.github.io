@@ -2,6 +2,8 @@
 
 **🌐 Pagina de instalare / Install landing page: https://daniel-b-o-t.github.io/worship-screens-download/**
 
+**✨ Ghid de funcții / Features guide: [Română](https://daniel-b-o-t.github.io/worship-screens-download/features.html?lang=ro) · [English](https://daniel-b-o-t.github.io/worship-screens-download/features.html?lang=en)**
+
 **⬇ Descărcare / Download (Windows): [WorshipScreens-3.0.0-setup.exe](https://qpanlkirpwjncbhqmclw.supabase.co/storage/v1/object/public/public-releases/WorshipScreens-3.0.0-setup.exe)**
 
 ---
@@ -55,6 +57,9 @@ Parola trebuie să aibă cel puțin 6 caractere. Ecranul de autentificare poate 
 - Aplicația verifică automat actualizările bibliotecii de cântări și ale aplicației. Le poți verifica și manual din meniu, prin **Verifică actualizări bibliotecă** și **Verifică actualizări aplicație**.
 - Dacă întâmpini o problemă, apasă butonul **„Raportează o eroare”** din aplicație și descrie pe scurt ce s-a întâmplat.
 
+### Mai multe informații despre toate funcțiile
+Pentru o prezentare completă a funcțiilor (cele trei ecrane, versurile sincronizate, pistele audio, serviciul de cântări, contul, actualizările și scurtăturile de tastatură), deschide **[Ghidul de funcții](https://daniel-b-o-t.github.io/worship-screens-download/features.html?lang=ro)**.
+
 ---
 
 ## English
@@ -105,3 +110,6 @@ The password must be at least 6 characters long. The login screen can be switche
 ### Step 5 — Updates & support
 - The app automatically checks for song library and app updates. You can also check manually from the menu with **Check library updates** and **Check app updates**.
 - If you run into a problem, click the **“Raportează o eroare”** (Report a bug) button inside the app and briefly describe what happened.
+
+### More information about every feature
+For a complete overview of the features (the three screens, synced lyrics, audio tracks, the song service, accounts, updates and keyboard shortcuts), open the **[Features guide](https://daniel-b-o-t.github.io/worship-screens-download/features.html?lang=en)**.
