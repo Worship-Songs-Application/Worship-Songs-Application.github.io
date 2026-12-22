@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://worship-songs-application.github.io/">
+<meta property="og:url" content="https://worship-songs-application.github.io/">
 <title>Worship Songs Application v3.0.0 — Ghid de instalare | Install guide</title>
 <meta name="description" content="Ghid pas cu pas pentru instalarea Worship Songs Application v3.0.0 pe Windows. Step-by-step guide to installing Worship Songs Application v3.0.0 on Windows.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f3a5f'/%3E%3Crect x='12' y='16' width='40' height='26' rx='3' fill='%23f6c76b'/%3E%3Crect x='28' y='44' width='8' height='6' fill='%23f6c76b'/%3E%3C/svg%3E">
@@ -164,6 +166,16 @@
   .features-cta p { margin: 0; color: #dbe5f3; }
   .features-cta .btn { background: #f6c76b; color: #1d2433; }
   @media (max-width: 560px) { .brand span { font-size: 15px; } .top-link { font-size: 14px; padding: 5px 10px; } }
+  figure.shot { margin: 18px 0 4px; }
+  figure.shot img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--surface-2); cursor: zoom-in; }
+  figure.shot figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); text-align: center; }
+  .shot-grid { display: grid; gap: 16px; margin-top: 18px; }
+  .shot-grid.two { grid-template-columns: 1fr 1fr; }
+  .shot-grid figure.shot { margin: 0; }
+  .hero-shot { margin-top: 28px; }
+  .btn.features-btn { background: #f6c76b; color: #1d2433; border: 2px solid #e0a93f; font-weight: 700; }
+  .btn.features-btn:hover { background: #f2bb52; }
+  @media (max-width: 760px) { .shot-grid.two { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -199,10 +211,11 @@
             Descarcă Worship Songs Application 3.0.0
           </a>
           <a class="btn secondary" href="https://qpanlkirpwjncbhqmclw.supabase.co/storage/v1/object/public/public-releases/WorshipScreens-3.0.0-portable.exe" data-dl="portable">Versiunea portabilă (.exe)</a>
+          <a class="btn features-btn" data-keeplang href="features.html">✨ Ghid de funcții</a>
         </div>
         <p class="meta">Program de instalare pentru Windows · <span data-size="setup"></span></p>
         <div class="status" data-status role="status">Fișierul de instalare pentru versiunea 3.0.0 este în curs de publicare. Revino pe această pagină în scurt timp.</div>
-        <p class="meta"><a data-keeplang href="features.html">Află mai multe despre toate funcțiile aplicației →</a></p>
+        
       </div>
       <div class="screens" aria-hidden="true">
         <div class="grid">
@@ -213,6 +226,8 @@
       </div>
     </div>
   </section>
+
+  <div class="wrap hero-shot"><figure class="shot"><a href="images/operator-overview.png" target="_blank" rel="noopener"><img src="images/operator-overview.png" width="2880" height="1744" loading="eager" decoding="async" alt="Worship Songs Application v3.0.0: ecranul Operator"></a><figcaption>Worship Songs Application v3.0.0 — ecranul Operator</figcaption></figure></div>
 
   <main class="wrap">
     <nav class="nav-steps" aria-label="Pași">
@@ -287,6 +302,8 @@
         <li>Ecranul de autentificare poate fi afișat în <strong>română (RO)</strong> sau în <strong>engleză (EN)</strong>.</li>
         <li>După autentificare, sesiunea rămâne salvată în siguranță pe Windows, astfel încât nu trebuie să te autentifici din nou la fiecare pornire.</li>
       </ul>
+    
+      <figure class="shot"><a href="images/signup.png" target="_blank" rel="noopener"><img src="images/signup.png" width="2880" height="1744" loading="lazy" decoding="async" alt="Formularul Creează cont din Worship Songs Application"></a><figcaption>Ecranul „Creează cont” la prima pornire</figcaption></figure>
     </section>
 
     <section class="card" id="ro-s4">
@@ -304,6 +321,11 @@
         <li>Ferestrele se deschid separat, pentru a putea fi mutate pe alt monitor. Pentru ecran complet, folosește maximizarea, tasta <strong>F11</strong> sau opțiunea de ecran complet.</li>
       </ol>
       <div class="callout">Dacă ai un singur ecran, poți folosi aplicația normal: ferestrele pentru Congregație și Conducător pot fi deschise ulterior, când conectezi proiectoarele.</div>
+    
+      <div class="shot-grid two">
+        <figure class="shot"><a href="images/operator-overview.png" target="_blank" rel="noopener"><img src="images/operator-overview.png" width="2880" height="1744" loading="lazy" decoding="async" alt="Ecranul Operator după prima pornire, cu biblioteca de cântări sincronizată"></a><figcaption>După autentificare: ecranul Operator cu biblioteca de cântări</figcaption></figure>
+        <figure class="shot"><a href="images/settings.png" target="_blank" rel="noopener"><img src="images/settings.png" width="2880" height="2144" loading="lazy" decoding="async" alt="Setări, secțiunea Ecrane: alegerea monitorului pentru Congregație și pentru Conducător"></a><figcaption>Setări → Ecrane: alegerea monitorului pentru fiecare fereastră</figcaption></figure>
+      </div>
     </section>
 
     <section class="card" id="ro-s5">
@@ -339,10 +361,11 @@
             Download Worship Songs Application 3.0.0
           </a>
           <a class="btn secondary" href="https://qpanlkirpwjncbhqmclw.supabase.co/storage/v1/object/public/public-releases/WorshipScreens-3.0.0-portable.exe" data-dl="portable">Portable version (.exe)</a>
+          <a class="btn features-btn" data-keeplang href="features.html">✨ Features guide</a>
         </div>
         <p class="meta">Windows installer · <span data-size="setup"></span></p>
         <div class="status" data-status role="status">The version 3.0.0 installer is being published. Please check back on this page shortly.</div>
-        <p class="meta"><a data-keeplang href="features.html">Learn more about every feature of the application →</a></p>
+        
       </div>
       <div class="screens" aria-hidden="true">
         <div class="grid">
@@ -353,6 +376,8 @@
       </div>
     </div>
   </section>
+
+  <div class="wrap hero-shot"><figure class="shot"><a href="images/operator-overview.png" target="_blank" rel="noopener"><img src="images/operator-overview.png" width="2880" height="1744" loading="eager" decoding="async" alt="Worship Songs Application v3.0.0: the Operator screen"></a><figcaption>Worship Songs Application v3.0.0 — the Operator screen</figcaption></figure></div>
 
   <main class="wrap">
     <nav class="nav-steps" aria-label="Steps">
@@ -427,6 +452,8 @@
         <li>The login screen can be switched between <strong>Romanian (RO)</strong> and <strong>English (EN)</strong>.</li>
         <li>After signing in, your session stays securely saved on Windows, so you don’t need to sign in again every time you start the app.</li>
       </ul>
+    
+      <figure class="shot"><a href="images/signup.png" target="_blank" rel="noopener"><img src="images/signup.png" width="2880" height="1744" loading="lazy" decoding="async" alt="The Create account form in Worship Songs Application"></a><figcaption>The “Create account” screen on first launch</figcaption></figure>
     </section>
 
     <section class="card" id="en-s4">
@@ -444,6 +471,11 @@
         <li>The windows open separately so they can be moved to another monitor. For full screen, use maximize, the <strong>F11</strong> key or the full-screen option.</li>
       </ol>
       <div class="callout">If you only have one screen, you can still use the app normally: the Congregation and Song Leader windows can be opened later, when you connect the projectors.</div>
+    
+      <div class="shot-grid two">
+        <figure class="shot"><a href="images/operator-overview.png" target="_blank" rel="noopener"><img src="images/operator-overview.png" width="2880" height="1744" loading="lazy" decoding="async" alt="The Operator screen after first launch, with the song library synced"></a><figcaption>After signing in: the Operator screen with the song library</figcaption></figure>
+        <figure class="shot"><a href="images/settings.png" target="_blank" rel="noopener"><img src="images/settings.png" width="2880" height="2144" loading="lazy" decoding="async" alt="Settings, Screens section: choosing the monitor for Congregation and Song Leader"></a><figcaption>Settings → Screens: choosing the monitor for each window</figcaption></figure>
+      </div>
     </section>
 
     <section class="card" id="en-s5">

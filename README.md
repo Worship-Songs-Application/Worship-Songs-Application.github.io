@@ -1,8 +1,8 @@
 # Worship Songs Application v3.0.0 — Ghid de instalare · Install guide
 
-**🌐 Pagina de instalare / Install landing page: https://daniel-b-o-t.github.io/worship-screens-download/**
+**🌐 Pagina de instalare / Install landing page: https://worship-songs-application.github.io/**
 
-**✨ Ghid de funcții / Features guide: [Română](https://daniel-b-o-t.github.io/worship-screens-download/features.html?lang=ro) · [English](https://daniel-b-o-t.github.io/worship-screens-download/features.html?lang=en)**
+**✨ Ghid de funcții / Features guide: [Română](https://worship-songs-application.github.io/features.html?lang=ro) · [English](https://worship-songs-application.github.io/features.html?lang=en)**
 
 **⬇ Descărcare / Download (Windows): [WorshipScreens-3.0.0-setup.exe](https://qpanlkirpwjncbhqmclw.supabase.co/storage/v1/object/public/public-releases/WorshipScreens-3.0.0-setup.exe)**
 
@@ -58,13 +58,13 @@ Parola trebuie să aibă cel puțin 6 caractere. Ecranul de autentificare poate 
 - Dacă întâmpini o problemă, apasă butonul **„Raportează o eroare”** din aplicație și descrie pe scurt ce s-a întâmplat.
 
 ### Mai multe informații despre toate funcțiile
-Pentru o prezentare completă a funcțiilor (cele trei ecrane, versurile sincronizate, pistele audio, serviciul de cântări, contul, actualizările și scurtăturile de tastatură), deschide **[Ghidul de funcții](https://daniel-b-o-t.github.io/worship-screens-download/features.html?lang=ro)**.
+Pentru o prezentare completă a funcțiilor (cele trei ecrane, versurile sincronizate, pistele audio, serviciul de cântări, contul, actualizările și scurtăturile de tastatură), deschide **[Ghidul de funcții](https://worship-songs-application.github.io/features.html?lang=ro)**.
 
 ---
 
 ## English
 
-Step-by-step guide to installing **Worship Songs Application v3.0.0** on Windows. On the web page you can switch the language with the **Română | English** button ([open in English](https://daniel-b-o-t.github.io/worship-screens-download/?lang=en)).
+Step-by-step guide to installing **Worship Songs Application v3.0.0** on Windows. On the web page you can switch the language with the **Română | English** button ([open in English](https://worship-songs-application.github.io/?lang=en)).
 
 ### System requirements
 - **Windows 10 or Windows 11** (64-bit).
@@ -112,4 +112,4 @@ The password must be at least 6 characters long. The login screen can be switche
 - If you run into a problem, click the **“Raportează o eroare”** (Report a bug) button inside the app and briefly describe what happened.
 
 ### More information about every feature
-For a complete overview of the features (the three screens, synced lyrics, audio tracks, the song service, accounts, updates and keyboard shortcuts), open the **[Features guide](https://daniel-b-o-t.github.io/worship-screens-download/features.html?lang=en)**.
+For a complete overview of the features (the three screens, synced lyrics, audio tracks, the song service, accounts, updates and keyboard shortcuts), open the **[Features guide](https://worship-songs-application.github.io/features.html?lang=en)**.
