@@ -1,16 +1,18 @@
-# Worship Songs Application v3.0.0 — Ghid de instalare · Install guide
+# Worship Songs Application v3.0.2 — Ghid de instalare · Install guide
 
 **🌐 Pagina de instalare / Install landing page: https://worship-songs-application.github.io/**
 
 **✨ Ghid de funcții / Features guide: [Română](https://worship-songs-application.github.io/features.html?lang=ro) · [English](https://worship-songs-application.github.io/features.html?lang=en)**
 
-**⬇ Descărcare / Download (Windows): [WorshipScreens-3.0.0-setup.exe](https://qpanlkirpwjncbhqmclw.supabase.co/storage/v1/object/public/public-releases/WorshipScreens-3.0.0-setup.exe)**
+**⬇ Descărcare / Download (Windows): [WorshipScreens-3.0.2-setup.exe](https://qpanlkirpwjncbhqmclw.supabase.co/storage/v1/object/public/public-releases/WorshipScreens-3.0.2-setup.exe)**
 
 ---
 
 ## Română
 
-Ghid pas cu pas pentru instalarea aplicației **Worship Songs Application v3.0.0** pe Windows. Versiunea în engleză se află mai jos; pe pagina web poți schimba limba din butonul **Română | English**.
+**Nou în v3.0.2:** bara de meniu Windows **Fișier / Vizualizare** a fost scoasă, iar toate comenzile ei sunt acum în **Meniu** (inclusiv Setări, Bibliotecă, pornirea și oprirea proiecției și Ieșire). Serviciu de cântări se salvează online, Actualizare arată progresul descărcării, iar biblioteca inclusă are 127 de melodii.
+
+Ghid pas cu pas pentru instalarea aplicației **Worship Songs Application v3.0.2** pe Windows. Versiunea în engleză se află mai jos; pe pagina web poți schimba limba din butonul **Română | English**.
 
 ### Cerințe de sistem
 - **Windows 10 sau Windows 11** (64 de biți).
@@ -18,11 +20,11 @@ Ghid pas cu pas pentru instalarea aplicației **Worship Songs Application v3.0.0
 - **Opțional:** 2–3 ecrane sau proiectoare pentru proiecție (Operator, Congregație și Conducător).
 
 ### Pasul 1 — Descărcare
-Descarcă programul de instalare [WorshipScreens-3.0.0-setup.exe](https://qpanlkirpwjncbhqmclw.supabase.co/storage/v1/object/public/public-releases/WorshipScreens-3.0.0-setup.exe). Dacă preferi o versiune care nu necesită instalare, folosește [versiunea portabilă (WorshipScreens-3.0.0-portable.exe)](https://qpanlkirpwjncbhqmclw.supabase.co/storage/v1/object/public/public-releases/WorshipScreens-3.0.0-portable.exe).
+Descarcă programul de instalare [WorshipScreens-3.0.2-setup.exe](https://qpanlkirpwjncbhqmclw.supabase.co/storage/v1/object/public/public-releases/WorshipScreens-3.0.2-setup.exe). Dacă preferi o versiune care nu necesită instalare, folosește [versiunea portabilă (WorshipScreens-3.0.2-portable.exe)](https://qpanlkirpwjncbhqmclw.supabase.co/storage/v1/object/public/public-releases/WorshipScreens-3.0.2-portable.exe).
 Descărcarea este publică și gratuită. Contul este necesar doar pentru folosirea aplicației.
 
 ### Pasul 2 — Instalare și Windows SmartScreen
-1. Deschide folderul **Descărcări** și fă dublu clic pe **WorshipScreens-3.0.0-setup.exe**.
+1. Deschide folderul **Descărcări** și fă dublu clic pe **WorshipScreens-3.0.2-setup.exe**.
 2. Dacă Windows afișează fereastra albastră **„Windows protected your PC”** („Windows ți-a protejat PC-ul”), nu te îngrijora: aplicația este nouă și încă nu are reputație acumulată în SmartScreen.
 3. Apasă **More info** (**Mai multe informații**).
 4. Apasă **Run anyway** (**Execută oricum**).
@@ -64,7 +66,9 @@ Pentru o prezentare completă a funcțiilor (cele trei ecrane, versurile sincron
 
 ## English
 
-Step-by-step guide to installing **Worship Songs Application v3.0.0** on Windows. On the web page you can switch the language with the **Română | English** button ([open in English](https://worship-songs-application.github.io/?lang=en)).
+**New in v3.0.2:** the Windows **File / View** menu bar was removed, and all of its commands are now in **Menu** (**Meniu**), including Settings, Library, starting and stopping projection, and Quit. Song services are saved online, updates show download progress, and the included library has 127 songs.
+
+Step-by-step guide to installing **Worship Songs Application v3.0.2** on Windows. On the web page you can switch the language with the **Română | English** button ([open in English](https://worship-songs-application.github.io/?lang=en)).
 
 ### System requirements
 - **Windows 10 or Windows 11** (64-bit).
@@ -72,11 +76,11 @@ Step-by-step guide to installing **Worship Songs Application v3.0.0** on Windows
 - **Optional:** 2–3 displays or projectors for projection (Operator, Congregation and Song Leader).
 
 ### Step 1 — Download
-Download the installer [WorshipScreens-3.0.0-setup.exe](https://qpanlkirpwjncbhqmclw.supabase.co/storage/v1/object/public/public-releases/WorshipScreens-3.0.0-setup.exe). If you prefer a version that needs no installation, use the [portable version (WorshipScreens-3.0.0-portable.exe)](https://qpanlkirpwjncbhqmclw.supabase.co/storage/v1/object/public/public-releases/WorshipScreens-3.0.0-portable.exe).
+Download the installer [WorshipScreens-3.0.2-setup.exe](https://qpanlkirpwjncbhqmclw.supabase.co/storage/v1/object/public/public-releases/WorshipScreens-3.0.2-setup.exe). If you prefer a version that needs no installation, use the [portable version (WorshipScreens-3.0.2-portable.exe)](https://qpanlkirpwjncbhqmclw.supabase.co/storage/v1/object/public/public-releases/WorshipScreens-3.0.2-portable.exe).
 Downloading is public and free. An account is only needed to use the app.
 
 ### Step 2 — Install & Windows SmartScreen
-1. Open your **Downloads** folder and double-click **WorshipScreens-3.0.0-setup.exe**.
+1. Open your **Downloads** folder and double-click **WorshipScreens-3.0.2-setup.exe**.
 2. If Windows shows the blue **“Windows protected your PC”** window, don’t worry: the app is new and has not yet built up a SmartScreen reputation.
 3. Click **More info**.
 4. Click **Run anyway**.
