@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worship Songs Application v3.0.0 — Ghid de funcții | Features guide</title>
+<meta name="description" content="Toate funcțiile Worship Songs Application v3.0.0. Every feature of Worship Songs Application v3.0.0.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f3a5f'/%3E%3Crect x='12' y='16' width='40' height='26' rx='3' fill='%23f6c76b'/%3E%3Crect x='28' y='44' width='8' height='6' fill='%23f6c76b'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #fbf8f3;
+    --surface: #ffffff;
+    --surface-2: #f3ede3;
+    --ink: #1d2433;
+    --muted: #5b6475;
+    --brand: #1f3a5f;
+    --brand-2: #2f5585;
+    --accent: #c8892b;
+    --accent-soft: #fbeed6;
+    --line: #e4dccf;
+    --ok: #1f7a4d;
+    --ok-soft: #e3f3ea;
+    --warn: #8a5a00;
+    --warn-soft: #fff4dc;
+    --shadow: 0 10px 30px rgba(31, 58, 95, .08);
+    --radius: 18px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #11161f;
+      --surface: #18202c;
+      --surface-2: #1f2937;
+      --ink: #eef1f6;
+      --muted: #a9b3c4;
+      --brand: #9cc0ee;
+      --brand-2: #b9d3f5;
+      --accent: #f0b95a;
+      --accent-soft: #3a2f1b;
+      --line: #2b3647;
+      --ok: #6fd3a0;
+      --ok-soft: #163326;
+      --warn: #f0c36a;
+      --warn-soft: #3a2f17;
+      --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+    }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html[lang="ro"] [data-lang-inline="en"], html[lang="en"] [data-lang-inline="ro"] { display: none; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  a { color: var(--brand-2); }
+  .wrap { width: min(1040px, 100% - 32px); margin-inline: auto; }
+  header.top {
+    position: sticky; top: 0; z-index: 10;
+    backdrop-filter: blur(10px);
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    border-bottom: 1px solid var(--line);
+  }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--ink); text-decoration: none; }
+  .brand svg { width: 34px; height: 34px; flex: none; }
+  .lang {
+    display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--surface);
+  }
+  .lang button {
+    border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 15px; font-weight: 600;
+    padding: 7px 14px; cursor: pointer;
+  }
+  .lang button[aria-pressed="true"] { background: var(--brand); color: #fff; }
+  @media (prefers-color-scheme: dark) { .lang button[aria-pressed="true"] { color: #0f1722; } }
+  .hero { padding: 56px 0 36px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.2fr .8fr; gap: 36px; align-items: center; }
+  .kicker {
+    display: inline-block; font-size: 14px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+    color: var(--accent); background: var(--accent-soft); padding: 4px 12px; border-radius: 999px;
+  }
+  h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.12; margin: 16px 0 14px; letter-spacing: -.01em; }
+  .lead { font-size: 19px; color: var(--muted); margin: 0 0 26px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700;
+    border-radius: 12px; padding: 14px 22px; font-size: 17px; border: 2px solid transparent;
+  }
+  .btn.primary { background: var(--brand); color: #fff; box-shadow: var(--shadow); }
+  @media (prefers-color-scheme: dark) { .btn.primary { background: #3b6aa3; } }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .btn.secondary { border-color: var(--line); color: var(--ink); background: var(--surface); }
+  .btn.secondary:hover { border-color: var(--brand); }
+  .btn svg { width: 20px; height: 20px; }
+  .meta { margin-top: 14px; font-size: 14px; color: var(--muted); }
+  .status {
+    margin-top: 16px; padding: 10px 14px; border-radius: 12px; font-size: 15px;
+    background: var(--warn-soft); color: var(--warn); border: 1px solid color-mix(in srgb, var(--warn) 30%, transparent);
+    display: none;
+  }
+  .status.show { display: block; }
+  .screens {
+    background: linear-gradient(160deg, #1f3a5f, #2f5585);
+    border-radius: 22px; padding: 22px; box-shadow: var(--shadow); color: #fff;
+  }
+  .screens .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .screen {
+    background: #0d1522; border: 2px solid #3d5a82; border-radius: 10px; aspect-ratio: 16 / 10;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    font-size: 13px; text-align: center; padding: 8px;
+  }
+  .screen.op { grid-column: 1 / -1; aspect-ratio: 16 / 6; background: #16243a; }
+  .screen b { color: #f6c76b; font-size: 14px; }
+  .screen span { color: #c9d6ea; }
+  .nav-steps { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 28px; }
+  .nav-steps a {
+    text-decoration: none; font-size: 14px; font-weight: 600; color: var(--ink);
+    background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px;
+  }
+  .nav-steps a:hover { border-color: var(--accent); }
+  main { padding-bottom: 40px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 28px; margin-bottom: 20px; box-shadow: var(--shadow); scroll-margin-top: 80px;
+  }
+  .card h2 { display: flex; align-items: center; gap: 14px; margin: 0 0 14px; font-size: 24px; line-height: 1.25; }
+  .num {
+    flex: none; width: 42px; height: 42px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center;
+    background: var(--accent-soft); color: var(--accent); font-weight: 800; font-size: 20px;
+  }
+  .card p { margin: 0 0 12px; }
+  .card ul, .card ol { margin: 0 0 12px; padding-left: 24px; }
+  .card li { margin: 6px 0; }
+  .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 8px 0 14px; padding: 0; list-style: none; }
+  .fields li { margin: 0; background: var(--surface-2); border-radius: 10px; padding: 10px 14px; font-weight: 600; }
+  .fields li::before { content: "✓"; color: var(--ok); margin-right: 8px; font-weight: 800; }
+  .callout { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: 12px 16px; border-radius: 0 12px 12px 0; margin: 12px 0; }
+  .callout.ok { border-color: var(--ok); background: var(--ok-soft); }
+  .dialog {
+    border: 1px solid var(--line); border-radius: 12px; overflow: hidden; max-width: 520px; margin: 14px 0; background: var(--surface);
+  }
+  .dialog .bar { background: #0b5cad; color: #fff; padding: 8px 14px; font-weight: 600; font-size: 14px; }
+  .dialog .body { padding: 14px 16px; }
+  .dialog .body strong { display: block; font-size: 18px; margin-bottom: 4px; }
+  .dialog .body .link { color: var(--brand-2); text-decoration: underline; font-weight: 600; }
+  .dialog .foot { display: flex; gap: 8px; padding: 0 16px 14px; }
+  .fake-btn { border: 1px solid var(--line); border-radius: 6px; padding: 4px 14px; font-size: 14px; background: var(--surface-2); font-weight: 600; }
+  .fake-btn.run { outline: 2px solid var(--accent); }
+  footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 15px; }
+  @media (max-width: 820px) {
+    .hero .wrap { grid-template-columns: 1fr; }
+    .screens { max-width: 460px; }
+    .card { padding: 22px 18px; }
+    body { font-size: 16px; }
+  }
+
+  .top .wrap { flex-wrap: wrap; }
+  .top-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .top-link { font-weight: 600; font-size: 15px; text-decoration: none; color: var(--ink); padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
+  .top-link:hover { border-color: var(--accent); }
+  .feat-hero { padding-bottom: 24px; }
+  .table-wrap { overflow-x: auto; }
+  table.keys { width: 100%; border-collapse: collapse; }
+  table.keys th, table.keys td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.keys th { font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  table.keys td:first-child { white-space: nowrap; width: 1%; }
+  kbd { display: inline-block; font: inherit; font-size: 14px; font-weight: 700; padding: 1px 8px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; background: var(--surface-2); }
+  .features-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; background: linear-gradient(160deg, #1f3a5f, #2f5585); color: #fff; border-radius: var(--radius); padding: 24px 28px; margin-bottom: 20px; box-shadow: var(--shadow); }
+  .features-cta h2 { margin: 0 0 6px; font-size: 22px; }
+  .features-cta p { margin: 0; color: #dbe5f3; }
+  .features-cta .btn { background: #f6c76b; color: #1d2433; }
+  @media (max-width: 560px) { .brand span { font-size: 15px; } .top-link { font-size: 14px; padding: 5px 10px; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1f3a5f"/><rect x="12" y="16" width="40" height="26" rx="3" fill="#f6c76b"/><rect x="28" y="44" width="8" height="6" fill="#f6c76b"/></svg>
+      <span>Worship Songs Application</span>
+    </a>
+    <div class="top-right">
+      <a class="top-link" data-keeplang href="index.html"><span data-lang-inline="ro" lang="ro">← Ghid de instalare</span><span data-lang-inline="en" lang="en">← Install guide</span></a>
+      <div class="lang" role="group" aria-label="Limbă / Language">
+      <button type="button" data-set-lang="ro" aria-pressed="true">Română</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div id="top"></div>
+
+<!-- ===================== ROMÂNĂ ===================== -->
+<div data-lang="ro" lang="ro">
+  <section class="hero feat-hero">
+    <div class="wrap">
+      <div>
+        <span class="kicker">Versiunea 3.0.0 · Ghid de funcții</span>
+        <h1>Toate funcțiile Worship Songs Application</h1>
+        <p class="lead">Află cum te ajută Worship Songs Application la proiecția cântărilor în biserică: cele trei ecrane, versurile sincronizate, pistele audio, serviciul de cântări, contul și actualizările.</p>
+        <div class="actions">
+          <a class="btn primary" data-keeplang href="index.html">← Înapoi la ghidul de instalare</a>
+          <a class="btn secondary" href="#ro-f1">Vezi funcțiile</a>
+        </div>
+      </div>
+      <div class="screens" aria-hidden="true">
+        <div class="grid">
+          <div class="screen op"><b>Operator</b><span>Lista de cântări și controlul proiecției</span></div>
+          <div class="screen"><b>Congregație</b><span>Versurile pentru biserică</span></div>
+          <div class="screen"><b>Conducător</b><span>Versurile pentru conducătorul de cântare</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <nav class="nav-steps" aria-label="Secțiuni">
+      <a href="#ro-f1">1 · Trei ecrane</a>
+      <a href="#ro-f2">2 · Versuri sincronizate</a>
+      <a href="#ro-f3">3 · Audio</a>
+      <a href="#ro-f4">4 · Căutare și serviciu</a>
+      <a href="#ro-f5">5 · Cont și mod offline</a>
+      <a href="#ro-f6">6 · Actualizări</a>
+      <a href="#ro-f7">7 · Scurtături</a>
+      <a href="#ro-f8">Alte funcții</a>
+    </nav>
+
+    <section class="card" id="ro-f1">
+      <h2><span class="num">1</span>Proiecție pe trei ecrane</h2>
+      <ul>
+        <li><strong>Operator</strong> rămâne pe laptop și este fereastra de control: lista de melodii, redare și pauză, bara pentru derulare, butoanele pentru rânduri, butonul de ecran gol, sincronizarea versurilor și alegerea monitoarelor. Sunetul iese doar din această fereastră.</li>
+        <li><strong>Congregație</strong> (ecranul bisericii) arată doar versurile: strofa întreagă, cu litere albe mari pe fundal negru. Nu are evidențiere, bară sau butoane, iar textul se micșorează cât este nevoie pentru a încăpea pe un proiector 16:9.</li>
+        <li><strong>Conducător</strong> arată aceeași strofă. Cuvintele deja cântate rămân galbene, iar cuvântul curent se umple cu galben de la stânga spre dreapta, pe măsură ce este cântat. Arată și strofa următoare și o bară de progres pentru timpul scurs și timpul rămas.</li>
+        <li>La pornire se deschide doar fereastra Operator. Butoanele <strong>Pornește proiecția bisericii</strong> și <strong>Pornește ecranul conducătorului</strong> deschid celelalte două ferestre, care rămân sincronizate cu aceeași redare audio.</li>
+        <li><strong>Alegerea monitoarelor:</strong> în <strong>Setări → Ecrane</strong> alegi monitorul pentru Congregație și monitorul pentru Conducător. Ultimul monitor ales este memorat; dacă monitorul salvat este deconectat, fereastra se deschide pe ecranul operatorului, iar aplicația te anunță.</li>
+        <li><strong>Ecran complet:</strong> ferestrele se deschid separat și pot fi mutate pe alt monitor. Maximizarea, dublu clic pe bara de titlu, tasta <strong>F11</strong> sau butoanele <strong>Ecran complet biserică</strong> / <strong>Ecran complet conducător</strong> acoperă tot monitorul, fără bară de titlu și fără bară de activități. Opțiunea <strong>Redeschide pe ecran complet</strong> redeschide pe ecran complet ferestrele care erau astfel la închidere.</li>
+        <li><strong>Previzualizarea rândului următor:</strong> în panoul Redare curentă, operatorul vede rândul următor („Următorul: …”).</li>
+        <li><strong>Ecran gol:</strong> butonul <strong>Golește ecranul public</strong> sau tasta <strong>B</strong> face negru ecranul bisericii, fără a opri melodia. Conducătorul vede în continuare versurile. Apasă din nou pentru a readuce versurile pe ecran.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="ro-f2">
+      <h2><span class="num">2</span>Versuri sincronizate și lizibilitate pe ecranul bisericii</h2>
+      <ul>
+        <li>Aplicația arată dacă versurile sunt <strong>sincronizate pe cuvinte</strong>, <strong>sincronizate pe rânduri</strong> sau sunt doar text simplu.</li>
+        <li>Ambele ecrane de versuri arată <strong>câte o strofă sau un refren pe slide</strong> și trec la slide-ul următor când începe primul rând al acestuia.</li>
+        <li><strong>Standardul de proiecție CN 434:</strong> în biblioteca de cântări publicată, fiecare slide are cel mult <strong>6 rânduri</strong>, astfel încât textul de pe ecranul bisericii și de pe ecranul conducătorului rămâne mare și ușor de citit.</li>
+        <li>Tot în bibliotecă, slide-urile sunt pregătite să apară cu aproximativ <strong>1 secundă înainte</strong> de primul cuvânt cântat, pentru ca biserica să poată începe la timp.</li>
+        <li><strong>Română + Engleză:</strong> pe ecranul bisericii, traducerea în engleză apare cu litere cursive, puțin mai mici, sub fiecare rând în română, atunci când melodia are traducere. Traducerea este rând cu rând. Opțiunea <strong>Proiecție biserică: Doar Română / Română + Engleză</strong> o pornește sau o oprește, iar alegerea este memorată. Ecranul conducătorului rămâne în română.</li>
+        <li><strong>Mărimea textului:</strong> cursoarele <strong>Română</strong> și <strong>Engleză</strong> schimbă mărimea textului pe loc. La 100%, româna are cea mai mare mărime care încape pe ecran; engleza este implicit 78% din mărimea textului românesc.</li>
+        <li><strong>Numărătoarea de intrare:</strong> pe ecranul conducătorului, înainte de primul rând cântat și înainte de un rând care urmează după o pauză instrumentală, trei puncte deasupra rândului dispar câte unul pe secundă, pentru o intrare la timp.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="ro-f3">
+      <h2><span class="num">3</span>Piste audio: originală și negativ</h2>
+      <ul>
+        <li><strong>Originală</strong> și <strong>Negativ</strong>, sub fiecare melodie, aleg între înregistrarea cu vocea conducătorului și varianta instrumentală (negativ). Originală este selectată până schimbi opțiunea. Dacă o înregistrare nu are negativ, butonul Negativ rămâne dezactivat.</li>
+        <li><strong>Scurtă | Versiune lungă:</strong> când un conducător are și o înregistrare scurtă, și o versiune lungă, apare acest comutator. Pentru alte înregistrări suplimentare există meniul <strong>Varianta</strong>, cu durata fiecăreia.</li>
+        <li><strong>Mai mulți conducători:</strong> o melodie cântată de un singur conducător arată numele acestuia. O melodie cu doi sau mai mulți conducători arată numărul lor și pastile alăturate pentru fiecare conducător, împreună cu durata fiecăruia și cu mențiunea Versiune lungă, dacă există. Apasă o pastilă pentru a încărca înregistrările și sincronizarea versurilor acelui conducător.</li>
+        <li><strong>Nivel volum negativ:</strong> în Setări poți ajusta volumul negativului (implicit −4 dB).</li>
+      </ul>
+    </section>
+
+    <section class="card" id="ro-f4">
+      <h2><span class="num">4</span>Căutare, liste și serviciul de cântări</h2>
+      <ul>
+        <li><strong>Căutare:</strong> caseta de căutare găsește melodii după <strong>titlu</strong>, <strong>număr Crede Numai</strong>, <strong>conducător</strong> sau <strong>etichetă</strong>.</li>
+        <li><strong>Filtre:</strong> lista poate afișa Toate, Închinare, Laudă, Fără etichetă sau Cântări speciale. Fiecare melodie are numărul Crede Numai, conducătorul și o etichetă colorată (Închinare sau Laudă).</li>
+        <li><strong>Editare:</strong> din <strong>Editează</strong> poți schimba tipul și conducătorul, iar numărul Crede Numai se poate schimba apăsând pe el. Modificările rămân pe acest calculator și după actualizările bibliotecii.</li>
+        <li><strong>Serviciu de cântări:</strong> creează un serviciu pentru desfășurarea întâlnirii (<strong>Nou</strong>), redenumește-l sau șterge-l. Adaugă melodiile în varianta Originală sau Negativ, trage rândurile pentru reordonare sau folosește <strong>Sus</strong> / <strong>Jos</strong>. Apasă pe un rând pentru a încărca melodia și a o porni; elementul următor este marcat.</li>
+        <li><strong>Momente între cântări:</strong> între melodii poți adăuga <strong>Rugăciune</strong>, <strong>Predică</strong>, <strong>Anunțuri</strong> sau un segment <strong>Personalizat</strong>, cu titlu, subtitlu și text pe ecran. Apăsarea unui astfel de segment oprește melodia curentă și afișează un slide cu titlul pe ecranul bisericii.</li>
+        <li>Un rând din serviciu reține conducătorul, înregistrarea și versiunea, iar fiecare dintre ele poate fi schimbată ulterior.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="ro-f5">
+      <h2><span class="num">5</span>Cont și funcționare offline</h2>
+      <ul>
+        <li><strong>Cont gratuit cu acces imediat:</strong> la <strong>Creează cont</strong> completezi adresa de email, parola, confirmarea parolei, <strong>Nume complet</strong>, <strong>Țara</strong>, <strong>Numele bisericii</strong>, <strong>De unde ai auzit de noi?</strong> și <strong>Descriere</strong>. După creare, contul este activ imediat.</li>
+        <li><strong>Sesiune criptată:</strong> după autentificare, sesiunea este salvată criptat pe Windows, prin protecția de criptare a sistemului, astfel încât nu trebuie să te autentifici la fiecare pornire.</li>
+        <li><strong>30 de zile offline:</strong> după autentificare, aplicația poate fi folosită fără internet până la 30 de zile. Starea contului apare în panoul <strong>Cont operator</strong> (Online sau Mod offline, pentru zilele rămase). Prima autentificare necesită conexiune la internet.</li>
+        <li><strong>Română / Engleză:</strong> ecranul de autentificare are butoanele <strong>RO</strong> și <strong>EN</strong>, iar interfața aplicației se poate schimba din <strong>Limba interfeței</strong>.</li>
+        <li><strong>Am uitat parola:</strong> de pe ecranul de autentificare poți cere un link de resetare a parolei pe email.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="ro-f6">
+      <h2><span class="num">6</span>Actualizări automate și raportarea problemelor</h2>
+      <ul>
+        <li>Aplicația verifică la deschidere, apoi la fiecare 24 de ore, dacă există o versiune nouă a aplicației, o bibliotecă nouă de cântări sau videoclipuri noi. <strong>Verifică acum</strong> pornește verificarea imediat.</li>
+        <li>Melodiile noi și înregistrările noi se adaugă automat. O modificare la o melodie existentă este afișată și se aplică doar dacă o bifezi. Nimic nu se descarcă în timp ce o melodie este proiectată.</li>
+        <li>Actualizările aplicației se pot instala imediat, la închiderea aplicației sau la o oră aleasă.</li>
+        <li>Biblioteca de cântări este păstrată împreună cu setările, astfel încât o actualizare a aplicației nu înlocuiește melodiile, modificările sau serviciile tale.</li>
+        <li><strong>„Raportează o eroare”:</strong> butonul din aplicație trimite un raport despre o problemă observată, de exemplu un conducător greșit. Dacă nu există internet, raportul este salvat și trimis automat când revine conexiunea.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="ro-f7">
+      <h2><span class="num">7</span>Scurtături de tastatură</h2>
+      <p>Apasă mai întâi în fereastra Operator.</p>
+      <div class="table-wrap"><table class="keys">
+        <thead><tr><th>Tastă</th><th>Acțiune</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>Spațiu</kbd></td><td>Redare sau pauză</td></tr>
+          <tr><td><kbd>←</kbd> / <kbd>→</kbd></td><td>Salt de 5 secunde înapoi sau înainte</td></tr>
+          <tr><td><kbd>↑</kbd> / <kbd>↓</kbd></td><td>Rândul de vers anterior sau următor</td></tr>
+          <tr><td><kbd>B</kbd></td><td>Golește ecranul bisericii (apasă din nou pentru a readuce versurile)</td></tr>
+          <tr><td><kbd>F11</kbd></td><td>Ecran complet pe fereastra bisericii sau a conducătorului care este activă; apasă din nou pentru a reveni la fereastră</td></tr>
+          <tr><td><kbd>Esc</kbd></td><td>Pe fereastra bisericii sau a conducătorului: ieșire din ecran complet, fără a închide fereastra. În Operator: închide fereastra de dialog sau setările deschise</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-top:12px"><strong>În timpul sincronizării versurilor:</strong> <kbd>Spațiu</kbd> marchează începutul rândului, <kbd>K</kbd> pune pauză sau reia redarea fără a marca, <kbd>Backspace</kbd> anulează ultimul marcaj, iar <kbd>←</kbd> / <kbd>→</kbd> mută redarea pentru o secundă.</p>
+    </section>
+
+    <section class="card" id="ro-f8">
+      <h2><span class="num">+</span>Alte funcții utile</h2>
+      <ul>
+        <li><strong>Aspect luminos sau întunecat</strong> pentru interfața operatorului.</li>
+        <li><strong>Aranjament operator:</strong> trage antetul unui panou pentru a muta Melodii, Serviciu de cântări și Redare curentă, și trage marginile pentru redimensionare.</li>
+        <li><strong>Adaugă melodie…:</strong> adaugă o melodie proprie (mp3, wav, m4a, ogg sau mp4). Dacă fișierele de versuri se află lângă ea, sunt păstrate; altfel se deschide instrumentul de sincronizare.</li>
+        <li><strong>Sincronizare versuri:</strong> din Setări poți sincroniza singur rândurile unei melodii și salva fișierul de versuri.</li>
+        <li><strong>Videoclipurile melodiilor</strong> se descarcă în folderul video al melodiilor; o melodie al cărei fișier lipsește este marcată și are un buton <strong>Descarcă</strong>.</li>
+      </ul>
+      <div class="callout ok">Nu ai instalat încă aplicația? <a data-keeplang href="index.html">Urmează ghidul de instalare pas cu pas</a>.</div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">Worship Songs Application v3.0.0 · Ghid de funcții · <a data-keeplang href="index.html">Ghid de instalare</a></div></footer>
+</div>
+
+<!-- ===================== ENGLISH ===================== -->
+<div data-lang="en" lang="en" hidden>
+  <section class="hero feat-hero">
+    <div class="wrap">
+      <div>
+        <span class="kicker">Version 3.0.0 · Features guide</span>
+        <h1>Every feature of Worship Songs Application</h1>
+        <p class="lead">See how Worship Songs Application helps with song projection in church: the three screens, synced lyrics, audio tracks, the song service, accounts and updates.</p>
+        <div class="actions">
+          <a class="btn primary" data-keeplang href="index.html">← Back to the install guide</a>
+          <a class="btn secondary" href="#en-f1">See the features</a>
+        </div>
+      </div>
+      <div class="screens" aria-hidden="true">
+        <div class="grid">
+          <div class="screen op"><b>Operator</b><span>Song list and projection control</span></div>
+          <div class="screen"><b>Congregation</b><span>Lyrics for the church</span></div>
+          <div class="screen"><b>Song Leader</b><span>Lyrics for the song leader</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <nav class="nav-steps" aria-label="Sections">
+      <a href="#en-f1">1 · Three screens</a>
+      <a href="#en-f2">2 · Synced lyrics</a>
+      <a href="#en-f3">3 · Audio</a>
+      <a href="#en-f4">4 · Search &amp; service</a>
+      <a href="#en-f5">5 · Account &amp; offline</a>
+      <a href="#en-f6">6 · Updates</a>
+      <a href="#en-f7">7 · Shortcuts</a>
+      <a href="#en-f8">More features</a>
+    </nav>
+
+    <section class="card" id="en-f1">
+      <h2><span class="num">1</span>3-screen projection</h2>
+      <ul>
+        <li><strong>Operator</strong> stays on the laptop and is the control window: the song list, play and pause, the seek bar, the line buttons, the blank button, lyric sync and the monitor choices. The sound comes from this window only.</li>
+        <li><strong>Congregation</strong> (Public, the church screen) shows lyrics only: the whole verse in large white text on a black background. There is no highlight, bar or buttons, and the text shrinks as needed to fit a 16:9 projector.</li>
+        <li><strong>Song Leader</strong> shows the same verse. Words already sung stay yellow, and the current word fills with yellow from left to right as it is sung. It also shows the next verse and a progress bar with the time elapsed and the time remaining.</li>
+        <li>Only the Operator window opens when the app starts. <strong>Start church projection</strong> and <strong>Start song leader screen</strong> open the other two windows, which stay in time with the same audio playback.</li>
+        <li><strong>Monitor selection:</strong> in <strong>Settings → Screens</strong> you pick the display for the Congregation and the display for the Song Leader. The last display is remembered; if the saved display is unplugged, the window opens on the operator’s screen and the app tells you.</li>
+        <li><strong>Full screen:</strong> the windows open separately and can be moved to another monitor. Maximize, double-click the title bar, the <strong>F11</strong> key, or the <strong>Church full screen</strong> / <strong>Leader full screen</strong> buttons cover the whole display, with no title bar and no taskbar. <strong>Reopen full screen</strong> reopens in full screen the windows that were full screen when closed.</li>
+        <li><strong>Next-line preview:</strong> in the Now playing panel, the operator sees the next line (“Next: …”).</li>
+        <li><strong>Blank screen:</strong> the <strong>Blank public screen</strong> button or the <strong>B</strong> key turns the church screen black without stopping the song. The song leader still sees the lyrics. Press it again to bring the lyrics back.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="en-f2">
+      <h2><span class="num">2</span>Synced lyrics &amp; church projection readability</h2>
+      <ul>
+        <li>The app shows whether the lyrics are <strong>word-timed</strong>, <strong>line-timed</strong> or plain unsynced text.</li>
+        <li>Both lyric screens show <strong>one verse or chorus per slide</strong> and move to the next slide when its first line begins.</li>
+        <li><strong>CN 434 projection standard:</strong> in the published song library, every slide has at most <strong>6 lines</strong>, so the text on the church screen and the song leader screen stays large and easy to read.</li>
+        <li>Also in the library, slides are prepared to appear about <strong>1 second before</strong> their first sung word, so the church can start on time.</li>
+        <li><strong>Romanian + English:</strong> on the church screen, the English translation appears in italics, slightly smaller, under each Romanian line when the song has a translation. The translation is line by line. The <strong>Church projection: Romanian only / Romanian + English</strong> option turns it on or off, and the choice is remembered. The song leader screen stays in Romanian.</li>
+        <li><strong>Text size:</strong> the <strong>Romanian</strong> and <strong>English</strong> sliders change the text size live. At 100%, Romanian is the largest size that fits on the screen; English defaults to 78% of the Romanian size.</li>
+        <li><strong>Entrance countdown:</strong> on the song leader screen, before the first sung line and before a line that follows an instrumental pause, three dots above the line disappear one per second, so the entrance is on time.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="en-f3">
+      <h2><span class="num">3</span>Original &amp; negative audio tracks</h2>
+      <ul>
+        <li><strong>Original</strong> and <strong>Negative</strong>, under each song, choose between the recording with the song leader’s voice and the instrumental (negative) version. Original is selected until you change it. If a recording has no negative, the Negative button stays disabled.</li>
+        <li><strong>Short | Long Version:</strong> when a leader has both a short recording and a Long Version, this toggle appears. For other extra recordings there is the <strong>Variant</strong> menu, labelled by length.</li>
+        <li><strong>Several leaders:</strong> a song sung by one leader shows that leader’s name. A song with two or more leaders shows their count and side-by-side pills for each leader, with each duration and Long Version when it exists. Click a pill to load that leader’s recordings and lyric timing.</li>
+        <li><strong>Negative volume level:</strong> in Settings you can adjust the negative track volume (default −4 dB).</li>
+      </ul>
+    </section>
+
+    <section class="card" id="en-f4">
+      <h2><span class="num">4</span>Search, lists &amp; the song service</h2>
+      <ul>
+        <li><strong>Search:</strong> the search box finds songs by <strong>title</strong>, <strong>Crede Numai number</strong>, <strong>leader</strong> or <strong>tag</strong>.</li>
+        <li><strong>Filters:</strong> the list can show All, Worship, Praise, Untagged or Special songs. Each song shows its Crede Numai number, its leader and a coloured tag (Worship or Praise).</li>
+        <li><strong>Editing:</strong> <strong>Edit</strong> lets you change the type and the song leader, and the Crede Numai number can be changed by clicking it. These edits stay on this computer after library updates.</li>
+        <li><strong>Song service:</strong> create a service for the order of the meeting (<strong>New</strong>), rename it or delete it. Add songs as Original or Negative, drag rows to reorder them or use <strong>Up</strong> / <strong>Down</strong>. Click a row to load that song and start it; the next item is marked.</li>
+        <li><strong>Moments between songs:</strong> between songs you can add <strong>Prayer</strong>, <strong>Preaching</strong>, <strong>Announcements</strong> or a <strong>Custom</strong> segment, with a title, subtitle and on-screen text. Clicking such a segment stops the current song and shows a title slide on the church screen.</li>
+        <li>A service row remembers the leader, the recording and the version, and each of them can be changed later.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="en-f5">
+      <h2><span class="num">5</span>Account &amp; offline reliability</h2>
+      <ul>
+        <li><strong>Free account with instant access:</strong> under <strong>Create account</strong> you fill in your email, password, password confirmation, <strong>Full name</strong>, <strong>Country</strong>, <strong>Church name</strong>, <strong>Where did you hear about us?</strong> and <strong>Description</strong>. After sign-up, the account is active immediately.</li>
+        <li><strong>Encrypted session:</strong> after signing in, the session is stored encrypted on Windows, using the system’s encryption protection, so you don’t need to sign in every time you start the app.</li>
+        <li><strong>30 days offline:</strong> after signing in, the app can be used without internet for up to 30 days. The account status appears in the <strong>Operator account</strong> panel (Online, or Offline mode with the days remaining). The first sign-in requires an internet connection.</li>
+        <li><strong>Romanian / English:</strong> the login screen has <strong>RO</strong> and <strong>EN</strong> buttons, and the app interface can be switched with <strong>Interface language</strong>.</li>
+        <li><strong>Forgot password:</strong> from the login screen you can request a password reset link by email.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="en-f6">
+      <h2><span class="num">6</span>Automatic updates &amp; issue reporting</h2>
+      <ul>
+        <li>When the app opens, and then every 24 hours, it checks for a new app version, a new song library or new videos. <strong>Check now</strong> runs the check immediately.</li>
+        <li>New songs and new recordings are added automatically. A change to an existing song is listed and applied only if you tick it. Nothing is downloaded while a song is being projected.</li>
+        <li>App updates can be installed now, when the app closes, or at a chosen time.</li>
+        <li>The song library is stored together with your settings, so an app update does not replace your songs, your edits or your services.</li>
+        <li><strong>“Raportează o eroare” (Report an issue):</strong> the button inside the app sends a report about a problem you noticed, for example a wrong song leader. If there is no internet, the report is saved and sent automatically when the connection returns.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="en-f7">
+      <h2><span class="num">7</span>Keyboard shortcuts</h2>
+      <p>Click the Operator window first.</p>
+      <div class="table-wrap"><table class="keys">
+        <thead><tr><th>Key</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>Space</kbd></td><td>Play or pause</td></tr>
+          <tr><td><kbd>←</kbd> / <kbd>→</kbd></td><td>Seek 5 seconds back or forward</td></tr>
+          <tr><td><kbd>↑</kbd> / <kbd>↓</kbd></td><td>Previous or next lyric line</td></tr>
+          <tr><td><kbd>B</kbd></td><td>Blank the church screen (press again to bring the lyrics back)</td></tr>
+          <tr><td><kbd>F11</kbd></td><td>Full screen on the church or leader window that is focused; press again to return to a window</td></tr>
+          <tr><td><kbd>Esc</kbd></td><td>On the church or leader window: leave full screen without closing the window. In Operator: close the open dialog or settings</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-top:12px"><strong>While syncing lyrics:</strong> <kbd>Space</kbd> marks the start of a line, <kbd>K</kbd> pauses or resumes without marking, <kbd>Backspace</kbd> undoes the last mark, and <kbd>←</kbd> / <kbd>→</kbd> move playback by one second.</p>
+    </section>
+
+    <section class="card" id="en-f8">
+      <h2><span class="num">+</span>More useful features</h2>
+      <ul>
+        <li><strong>Light or dark appearance</strong> for the operator interface.</li>
+        <li><strong>Operator layout:</strong> drag a panel header to move Songs, Song service and Now playing, and drag the edges to resize.</li>
+        <li><strong>Add song…:</strong> add your own song (mp3, wav, m4a, ogg or mp4). If lyric files sit next to it they are kept; otherwise the sync tool opens.</li>
+        <li><strong>Lyric sync:</strong> from Settings you can time the lines of a song yourself and save the lyric file.</li>
+        <li><strong>Song videos</strong> are downloaded into the song video folder; a song whose file is missing is marked and has a <strong>Download</strong> button.</li>
+      </ul>
+      <div class="callout ok">Haven’t installed the app yet? <a data-keeplang href="index.html">Follow the step-by-step install guide</a>.</div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">Worship Songs Application v3.0.0 · Features guide · <a data-keeplang href="index.html">Install guide</a></div></footer>
+</div>
+
+<script>
+(function () {
+  var KEY = 'ws-download-lang';
+  function pick() {
+    var q = new URLSearchParams(location.search).get('lang');
+    if (q === 'en' || q === 'ro') return q;
+    try { var s = localStorage.getItem(KEY); if (s === 'en' || s === 'ro') return s; } catch (e) {}
+    return 'ro';
+  }
+  function apply(lang, save) {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-lang]').forEach(function (el) { el.hidden = el.getAttribute('data-lang') !== lang; });
+    document.querySelectorAll('[data-set-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === lang)); });
+    document.title = lang === 'en'
+      ? 'Worship Songs Application v3.0.0 — Features guide'
+      : 'Worship Songs Application v3.0.0 — Ghid de funcții';
+    document.querySelectorAll('a[data-keeplang]').forEach(function (a) {
+      var u = new URL(a.getAttribute('href'), location.href);
+      u.searchParams.set('lang', lang);
+      a.setAttribute('href', u.pathname.split('/').pop() + u.search + u.hash);
+    });
+    if (save) { try { localStorage.setItem(KEY, lang); } catch (e) {} }
+  }
+  document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var lang = b.getAttribute('data-set-lang');
+      apply(lang, true);
+      var u = new URL(location.href);
+      if (u.searchParams.has('lang')) { u.searchParams.set('lang', lang); history.replaceState(null, '', u); }
+    });
+  });
+  apply(pick(), new URLSearchParams(location.search).has('lang'));
+})();
+</script>
+</body>
+</html>
